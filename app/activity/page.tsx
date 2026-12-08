@@ -20,6 +20,8 @@ import itax from "@/public/assets/Activity/itax.png";
 import tcc from "@/public/assets/Activity/tcc.png";
 import pricewatercooper from "@/public/assets/Activity/pricewater.png";
 import asce from "@/public/assets/Activity/hackathon.jpg";
+import themall_hack from "@/public/assets/Activity/themall_hackathon.png";
+import true_decoding from "@/public/assets/Activity/True-Decoding-Digital-Transformation-Business-Value.png";
 
 export const metadata = {
   title: 'Activities - Saksit Jittasopee',
@@ -112,6 +114,16 @@ export default function Activities() {
       title: "ASCE Hackathon 2026",
       description: "I participated in ASCE Hackathon 2026 organized by Siriraj Hospital X ICT Mahidol. It’s about create a deep learning model for CAC Score and submit in streamlit for the most F1-Score. Our team finished 9th place in the event.",
       imageSrc: asce,
+    },
+    {
+      title: "True Decoding Digital Platform",
+      description: "I attended a special lecture entitled “Decoding Digital Transformation & Business Value. held by True LAB and True Digital Academy in partnership with ICT Mahidol",
+      imageSrc: true_decoding,
+    },
+    {
+      title: "MUICT X The Mall Hackathon 2026",
+      description: "I participated in MUICT X The Mall Hackathon 2026 organized by MUICT and The Mall. It’s about building tech solutions for real retail challenges integrating ESG and Net Zero goals.",
+      imageSrc: themall_hack,
     },
   ];
 
