@@ -20,8 +20,8 @@ import itax from "@/public/assets/Activity/itax.png";
 import tcc from "@/public/assets/Activity/tcc.png";
 import pricewatercooper from "@/public/assets/Activity/pricewater.png";
 import asce from "@/public/assets/Activity/hackathon.jpg";
-import themall_hack from "@/public/assets/Activity/themall_hackathon.png";
-import true_decoding from "@/public/assets/Activity/True-Decoding-Digital-Transformation-Business-Value.png";
+import themall_hack from "@/public/assets/Activity/themall_hackathon.jpg";
+import true_decoding from "@/public/assets/Activity/True-Decoding-Digital-Transformation-Business-Value.jpg";
 
 export const metadata = {
   title: 'Activities - Saksit Jittasopee',

@@ -68,8 +68,8 @@ import itax from "@/public/assets/Activity/itax.png";
 import tcc from "@/public/assets/Activity/tcc.png";
 import pricewatercooper from "@/public/assets/Activity/pricewater.png";
 import asce from "@/public/assets/Activity/hackathon.jpg";
-import themall_hack from "@/public/assets/Activity/themall_hackathon.png";
-import true_decoding from "@/public/assets/Activity/True-Decoding-Digital-Transformation-Business-Value.png";
+import themall_hack from "@/public/assets/Activity/themall_hackathon.jpg";
+import true_decoding from "@/public/assets/Activity/True-Decoding-Digital-Transformation-Business-Value.jpg";
 import awsdeveloping from "@/public/assets/Certificate/AWS_Academy_Graduate___Cloud_Developing___Training_Badge_Badge20261022-19-wz1rga-1.png";
 import themall_hack_cer from "@/public/assets/Certificate/Ma_Ao_Rai.png";
 
