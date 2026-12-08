@@ -68,6 +68,10 @@ import itax from "@/public/assets/Activity/itax.png";
 import tcc from "@/public/assets/Activity/tcc.png";
 import pricewatercooper from "@/public/assets/Activity/pricewater.png";
 import asce from "@/public/assets/Activity/hackathon.jpg";
+import themall_hack from "@/public/assets/Activity/themall_hackathon.png";
+import true_decoding from "@/public/assets/Activity/True-Decoding-Digital-Transformation-Business-Value.png";
+import awsdeveloping from "@/public/assets/Certificate/AWS_Academy_Graduate___Cloud_Developing___Training_Badge_Badge20261022-19-wz1rga-1.png";
+import themall_hack_cer from "@/public/assets/Certificate/Ma_Ao_Rai.png";
 
 // Icons
 import { FaFacebook, FaInstagram, FaGithub, FaLinkedin, FaCode, FaDatabase, FaPython, FaJava, FaHtml5, FaReact, FaNodeJs, FaToolbox, FaCalendarAlt, FaGraduationCap, FaMapMarkerAlt, FaAward, FaArrowRight } from 'react-icons/fa';
@@ -317,6 +321,20 @@ export default function Home() {
       link: "https://www.credly.com/badges/1833807d-86f6-4d6a-bf0d-03b317823606",
       imageFile: "/assets/Certificate/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20260910-20-7qwayq.pdf",
     },
+    {
+      title: "AWS Academy Graduate: Cloud Developing",
+      description: "This course provides a focus on writing code against AWS SDKs, setting up permissions, and working with serverless and storage services. It's a part of 'Cloud Computing Systems and Applications' course from ICT Mahidol.",
+      imageSrc: awsdeveloping,
+      link: "https://www.credly.com/badges/19941aa0-e92f-401d-9eef-17b5579ed946/public_url",
+      imageFile: "/assets/Certificate/AWS_Academy_Graduate___Cloud_Developing___Training_Badge_Badge20261022-19-wz1rga.pdf",
+    },
+    {
+      title: "MUICT X The Mall Hackathon 2026",
+      description: "I participated in MUICT X The Mall Hackathon 2026 organized by MUICT and The Mall. It’s about building tech solutions for real retail challenges integrating ESG and Net Zero goals.",
+      imageSrc: themall_hack_cer,
+      link: "",
+      imageFile: "/assets/Certificate/Ma_Ao_Rai.pdf",
+    },
   ];
 
   const activities = [
@@ -404,6 +422,16 @@ export default function Home() {
       title: "ASCE Hackathon 2026",
       description: "Siriraj Hospital x ICT Mahidol hackathon developing deep learning models for Coronary Artery Calcium (CAC) scoring. Finished 9th.",
       imageSrc: asce,
+    },
+    {
+      title: "True Decoding Digital Platform",
+      description: "I attended a special lecture entitled “Decoding Digital Transformation & Business Value. held by True LAB and True Digital Academy in partnership with ICT Mahidol",
+      imageSrc: true_decoding,
+    },
+    {
+      title: "MUICT X The Mall Hackathon 2026",
+      description: "I participated in MUICT X The Mall Hackathon 2026 organized by MUICT and The Mall. It’s about building tech solutions for real retail challenges integrating ESG and Net Zero goals.",
+      imageSrc: themall_hack,
     },
   ];
 

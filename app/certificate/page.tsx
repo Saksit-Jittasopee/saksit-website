@@ -21,6 +21,8 @@ import databricksai from "@/public/assets/Certificate/DataBricks_GenAI_Certifica
 import databricksdataen from "@/public/assets/Certificate/Databricks_Data_Engineering_with_Databricks-1.png";
 import databricksdevops from "@/public/assets/Certificate/Databricks_DevOps_Data_Engineering-1.png";
 import awsfoundation from "@/public/assets/Certificate/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20260910-20-7qwayq-1.png";
+import awsdeveloping from "@/public/assets/Certificate/AWS_Academy_Graduate___Cloud_Developing___Training_Badge_Badge20261022-19-wz1rga-1.png";
+import themall_hack from "@/public/assets/Certificate/Ma_Ao_Rai.png";
 
 export const metadata = {
   title: 'Certificates - Saksit Jittasopee',
@@ -155,12 +157,25 @@ export default function Certificate() {
       link: "https://www.credly.com/badges/1833807d-86f6-4d6a-bf0d-03b317823606",
       imageFile: "/assets/Certificate/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20260910-20-7qwayq.pdf",
     },
+    {
+      title: "AWS Academy Graduate: Cloud Developing",
+      description: "This course provides a focus on writing code against AWS SDKs, setting up permissions, and working with serverless and storage services. It's a part of 'Cloud Computing Systems and Applications' course from ICT Mahidol.",
+      imageSrc: awsdeveloping,
+      link: "https://www.credly.com/badges/19941aa0-e92f-401d-9eef-17b5579ed946/public_url",
+      imageFile: "/assets/Certificate/AWS_Academy_Graduate___Cloud_Developing___Training_Badge_Badge20261022-19-wz1rga.pdf",
+    },
+    {
+      title: "MUICT X The Mall Hackathon 2026",
+      description: "I participated in MUICT X The Mall Hackathon 2026 organized by MUICT and The Mall. It’s about building tech solutions for real retail challenges integrating ESG and Net Zero goals.",
+      imageSrc: themall_hack,
+      link: "",
+      imageFile: "/assets/Certificate/Ma_Ao_Rai.pdf",
+    },
   ];
 
   return (
     <div className='min-h-screen flex flex-col bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100'>
       <Navbar />
-      
       <main className="flex-grow pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Header Section */}
         <div className="text-center mb-12 sm:mb-16">
