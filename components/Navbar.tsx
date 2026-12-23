@@ -4,87 +4,94 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
   const isActive = (path: string) => pathname === path;
 
   const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Activity", href: "/activity" },
-    { name: "Certificate", href: "/certificate" },
-    { name: "Projects", href: "/projects" },
-    { name: "Education", href: "/education" },
-    { name: "Contact", href: "/contact" },
+    { num: "01", name: "Home", href: "/" },
+    { num: "02", name: "Projects", href: "/projects" },
+    { num: "03", name: "Certificate", href: "/certificate" },
+    { num: "04", name: "Activity", href: "/activity" },
+    { num: "05", name: "Education", href: "/education" },
+    { num: "06", name: "Contact", href: "/contact" },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-[9999] border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md transition-all duration-300 shadow-xs">      
+    <header className="fixed top-0 left-0 w-full z-[9999] border-b border-zinc-300/70 dark:border-zinc-800/80 bg-[#F4F3EF]/85 dark:bg-[#09090B]/85 backdrop-blur-xl transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link href="/" className="group flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-black flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition-transform">
-              S
+          {/* Brand Mark */}
+          <Link href="/" className="group flex items-center gap-3">
+            <span className="relative w-8 h-8 rounded-lg bg-[#111111] dark:bg-white text-white dark:text-[#09090B] font-display font-bold text-sm tracking-tight flex items-center justify-center transition-transform duration-200 group-hover:-rotate-3">
+              SJ
+              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FF4D1C] ring-2 ring-[#F4F3EF] dark:ring-[#09090B]" />
             </span>
-            <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-300 bg-clip-text text-transparent">
-              Saksit Jittasopee
-            </span>
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-bold text-base tracking-tight text-[#111111] dark:text-white">
+                SAKSIT<span className="text-[#FF4D1C]">.</span>
+              </span>
+              <span className="font-mono text-[10px] tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
+                DST // MUICT
+              </span>
+            </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex md:items-center md:space-x-1 lg:space-x-2">
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-all ${
+                  className={`group relative px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all duration-150 flex items-center gap-1.5 ${
                     active
-                      ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/60"
+                      ? "text-[#111111] dark:text-white bg-zinc-200/80 dark:bg-zinc-800/90"
+                      : "text-zinc-600 hover:text-[#111111] dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/40 dark:hover:bg-zinc-800/40"
                   }`}
                 >
-                  {link.name}
+                  <span
+                    className={`font-mono text-[10px] transition-colors ${
+                      active
+                        ? "text-[#FF4D1C]"
+                        : "text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-600 dark:group-hover:text-zinc-400"
+                    }`}
+                  >
+                    {link.num}
+                  </span>
+                  <span>{link.name}</span>
+                  {active && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D1C] ml-0.5" />
+                  )}
                 </Link>
               );
             })}
-            <div className="pl-2 border-l border-slate-200 dark:border-slate-800">
+            <div className="ml-3 pl-3 border-l border-zinc-300/80 dark:border-zinc-800">
               <ThemeToggle />
             </div>
-          </div>
+          </nav>
 
           {/* Mobile Actions */}
           <div className="md:hidden flex items-center gap-2">
             <ThemeToggle />
             <button
-              onClick={toggleMenu}
-              className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              onClick={() => setIsOpen(!isOpen)}
+              className="w-9 h-9 rounded-lg border border-zinc-300/80 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 text-[#111111] dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-700 flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Toggle menu"
             >
-              {isOpen ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-              )}
+              {isOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown */}
+        {/* Mobile Drawer */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-col space-y-1.5 animate-in slide-in-from-top-3 duration-200">
+          <div className="md:hidden py-4 border-t border-zinc-300/70 dark:border-zinc-800/80 flex flex-col gap-1">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -92,19 +99,29 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                  className={`px-3.5 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
                     active
-                      ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60"
-                      : "text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
+                      ? "bg-[#111111] text-white dark:bg-white dark:text-[#09090B]"
+                      : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
                   }`}
                 >
-                  {link.name}
+                  <span className="flex items-center gap-3">
+                    <span
+                      className={`font-mono text-xs ${
+                        active ? "text-[#FF4D1C]" : "text-zinc-400 dark:text-zinc-500"
+                      }`}
+                    >
+                      {link.num}
+                    </span>
+                    <span>{link.name}</span>
+                  </span>
+                  {active && <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D1C]" />}
                 </Link>
               );
             })}
           </div>
         )}
       </div>
-    </nav>
+    </header>
   );
 }

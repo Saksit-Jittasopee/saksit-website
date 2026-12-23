@@ -1,40 +1,33 @@
-'use client';
-import { useState, useEffect } from 'react';
+"use client";
+
+import { useState, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
 
 const ScrollToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-  const toggleVisibility = () => {
-    if (window.pageYOffset > 300) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
+  useEffect(() => {
+    const toggleVisibility = () => {
+      setIsVisible(window.scrollY > 320);
+    };
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  useEffect(() => {
-    window.addEventListener('scroll', toggleVisibility);
-    return () => {
-      window.removeEventListener('scroll', toggleVisibility);
-    };
-  }, []);
 
   if (!isVisible) return null;
 
   return (
-    <button 
-      onClick={scrollToTop} 
-      className='w-12 h-12 rounded-full bg-blue-500 text-white font-bold hover:scale-105 cursor-pointer shadow-lg flex items-center justify-center'
+    <button
+      onClick={scrollToTop}
       aria-label="Scroll to top"
+      title="Back to top"
+      className="w-11 h-11 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#111111] dark:bg-white text-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white hover:border-[#FF4D1C] shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center cursor-pointer"
     >
-      ↑
+      <ArrowUp size={18} strokeWidth={2.25} />
     </button>
   );
 };

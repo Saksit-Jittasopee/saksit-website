@@ -1,27 +1,30 @@
-import { FaDownload, FaEye } from "react-icons/fa";
+import { Download, ArrowUpRight } from "lucide-react";
 
 const CV = () => {
   return (
-    <div className="flex flex-wrap items-center gap-4 mt-6">
-      <a 
-        href="/assets/Home/Saksit_CV.pdf" 
-        download="Saksit_CV.pdf" 
-        target="_blank" 
+    <div className="flex flex-wrap items-center gap-3 mt-7">
+      <a
+        href="/assets/Home/Saksit_CV.pdf"
+        download="Saksit_CV.pdf"
+        target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-blue-500/25 transition-all duration-200 cursor-pointer"
+        className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-lg font-medium text-sm bg-[#111111] text-white dark:bg-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white transition-all duration-200 cursor-pointer"
       >
-        <FaDownload size={14} />
+        <Download size={15} className="transition-transform group-hover:translate-y-0.5" />
         <span>Download CV</span>
       </a>
 
-      <a 
-        href="/assets/Home/Saksit_CV.pdf" 
-        target="_blank" 
+      <a
+        href="/assets/Home/Saksit_CV.pdf"
+        target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 shadow-xs transition-all duration-200 cursor-pointer"
+        className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg font-medium text-sm text-[#111111] dark:text-zinc-200 bg-white/80 dark:bg-zinc-900/80 border border-zinc-300 dark:border-zinc-700/90 hover:border-[#111111] dark:hover:border-zinc-400 transition-all duration-200 cursor-pointer"
       >
-        <FaEye size={14} />
-        <span>View CV (PDF)</span>
+        <span>Preview Resume</span>
+        <ArrowUpRight
+          size={15}
+          className="text-zinc-500 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+        />
       </a>
     </div>
   );

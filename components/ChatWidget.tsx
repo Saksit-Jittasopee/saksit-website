@@ -1,95 +1,97 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Bot } from "lucide-react";
+import { MessageSquare, X, Send, Terminal } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+}
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInput(e.target.value);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (!input.trim() || isLoading) return;
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
 
-  const userMessage = {
-    id: Date.now().toString(),
-    role: "user",
-    content: input,
-  };
-  setMessages((prev) => [...prev, userMessage]);
-  setInput("");
-  setIsLoading(true);
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        messages: [...messages, { role: "user", content: input }] 
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const reader = response.body?.getReader();
-    if (!reader) throw new Error("No reader available");
-
-    const assistantMessage = {
-      id: (Date.now() + 1).toString(),
-      role: "assistant",
-      content: "",
+    const userText = input.trim();
+    const userMessage: ChatMessage = {
+      id: Date.now().toString(),
+      role: "user",
+      content: userText,
     };
 
-    setMessages((prev) => [...prev, assistantMessage]);
+    setMessages((prev) => [...prev, userMessage]);
+    setInput("");
+    setIsLoading(true);
 
-    const decoder = new TextDecoder();
-    
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      
-      const chunk = decoder.decode(value, { stream: true });
-      
-      const lines = chunk.split('\n');
-      for (const line of lines) {
-        if (line.startsWith('0:')) {
-          const text = line.slice(2).replace(/^"(.+)"$/, '$1');
-          assistantMessage.content += text;
-        }
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [...messages, { role: "user", content: userText }],
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === assistantMessage.id
-            ? { ...m, content: assistantMessage.content }
-            : m
-        )
-      );
-    }
-  } catch (error) {
-    console.error("Chat Error:", error);
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: Date.now().toString(),
+      const reader = response.body?.getReader();
+      if (!reader) throw new Error("No reader available");
+
+      const assistantMessage: ChatMessage = {
+        id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: "Sorry, something went wrong. Please try again.",
-      },
-    ]);
-  } finally {
-    setIsLoading(false);
-  }
-};
+        content: "",
+      };
+
+      setMessages((prev) => [...prev, assistantMessage]);
+
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split("\n");
+        for (const line of lines) {
+          if (line.startsWith("0:")) {
+            const text = line.slice(2).replace(/^"(.+)"$/, "$1");
+            assistantMessage.content += text;
+          }
+        }
+
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantMessage.id
+              ? { ...m, content: assistantMessage.content }
+              : m
+          )
+        );
+      }
+    } catch (error) {
+      console.error("Chat Error:", error);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now().toString(),
+          role: "assistant",
+          content: "Sorry, something went wrong. Please try again.",
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -98,101 +100,101 @@ export default function ChatWidget() {
   }, [messages]);
 
   return (
-    <div className="fixed bottom-4 left-4 z-50 flex flex-col items-start">
+    <div className="fixed bottom-5 left-5 z-[9997] flex flex-col items-start">
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 14, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="mb-4 w-[320px] max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+            exit={{ opacity: 0, y: 14, scale: 0.96 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="mb-3 w-[340px] max-w-[calc(100vw-2.5rem)] bg-white dark:bg-[#111114] rounded-xl shadow-2xl border border-zinc-300 dark:border-zinc-800 overflow-hidden"
           >
-            <div className="p-3 bg-gradient-to-r from-blue-600 to-red-600 text-white flex justify-between items-center">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-white/20 rounded-full">
-                  <Bot size={20} />
+            {/* Header */}
+            <div className="px-4 py-3 bg-[#111111] dark:bg-[#16161A] text-white border-b border-zinc-800 flex justify-between items-center">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-md bg-zinc-800 border border-zinc-700 flex items-center justify-center text-[#FF5522]">
+                  <Terminal size={14} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm">Saksit's AI Assistant</h3>
-                  <p className="text-xs text-blue-100">
-                    {isLoading ? "Typing..." : "Ask me anything!"}
+                  <h3 className="font-display font-semibold text-sm tracking-tight leading-none">
+                    Ask Saksit&apos;s Bot
+                  </h3>
+                  <p className="font-mono text-[10px] text-zinc-400 mt-1 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+                    {isLoading ? "PROCESSING..." : "ONLINE · PORTFOLIO Q&A"}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1 hover:bg-white/20 rounded-full transition-colors cursor-pointer"
+                className="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-md transition-colors cursor-pointer"
                 aria-label="Close chat"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
 
-            <div className="h-[250px] overflow-y-auto p-4 bg-slate-50 dark:bg-slate-950/50 space-y-4">
+            {/* Message Feed */}
+            <div className="h-[270px] overflow-y-auto card-scroll p-4 bg-[#F7F6F2] dark:bg-[#0C0C0E] space-y-3">
               {messages.length === 0 && (
-                <div className="text-center text-slate-500 text-sm mt-10">
-                  <p>👋 Hello I'm your assistant</p>
-                  <p className="mt-2">
-                    You can ask me anything about this website
+                <div className="h-full flex flex-col items-center justify-center text-center px-4">
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-2">
+                    // READY
+                  </span>
+                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                    Ask anything about Saksit&apos;s projects, skills, or experience.
                   </p>
                 </div>
               )}
 
-              {messages.map((m: any) => (
+              {messages.map((m) => (
                 <div
                   key={m.id}
-                  className={`flex gap-2 ${
+                  className={`flex ${
                     m.role === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
-                  {m.role === "assistant" && (
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-green-500 flex items-center justify-center shrink-0">
-                      <Bot size={14} className="text-black" />
-                    </div>
-                  )}
                   <div
-                    className={`max-w-[80%] p-3 text-sm ${
+                    className={`max-w-[84%] px-3.5 py-2.5 text-sm leading-relaxed ${
                       m.role === "user"
-                        ? "bg-blue-600 text-white rounded-2xl rounded-tr-sm"
-                        : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-2xl rounded-tl-sm shadow-sm"
+                        ? "bg-[#111111] dark:bg-white text-white dark:text-[#09090B] rounded-xl rounded-br-xs font-medium"
+                        : "bg-white dark:bg-[#16161A] border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-xl rounded-bl-xs"
                     }`}
                   >
                     {m.content}
-                    
                   </div>
                 </div>
               ))}
 
               {isLoading && messages[messages.length - 1]?.role === "user" && (
-                <div className="flex gap-2 justify-start">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-red-500 flex items-center justify-center shrink-0">
-                    <Bot size={14} className="text-white" />
-                  </div>
-                  <div className="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-sm text-sm text-slate-500">
-                    ...
+                <div className="flex justify-start">
+                  <div className="bg-white dark:bg-[#16161A] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2 rounded-xl font-mono text-xs text-zinc-400">
+                    typing...
                   </div>
                 </div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
+            {/* Input */}
             <form
               onSubmit={handleSubmit}
-              className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2"
+              className="p-2.5 bg-white dark:bg-[#111114] border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-2"
             >
               <input
-                value={input || ""}
-                onChange={handleInputChange}
-                placeholder="Type a message..."
-                className="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-blue-500 outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask about projects, skills..."
+                className="flex-1 px-3 py-2 bg-[#F4F3EF] dark:bg-[#18181C] border border-zinc-200 dark:border-zinc-800 rounded-lg text-sm focus:border-[#FF4D1C] dark:focus:border-[#FF5522] outline-none text-[#111111] dark:text-white placeholder:text-zinc-400 transition-colors"
               />
               <button
                 type="submit"
-                disabled={isLoading || !(input || "").trim()}
-                className="p-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                disabled={isLoading || !input.trim()}
+                className="w-9 h-9 rounded-lg bg-[#111111] dark:bg-white text-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 aria-label="Send message"
               >
-                <Send size={18} />
+                <Send size={15} />
               </button>
             </form>
           </motion.div>
@@ -200,13 +202,23 @@ export default function ChatWidget() {
       </AnimatePresence>
 
       <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="p-4 bg-gradient-to-r from-blue-600 to-red-400 text-white rounded-full shadow-lg hover:shadow-xl transition-shadow cursor-pointer"
+        className="h-11 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#111111] dark:bg-white text-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white hover:border-[#FF4D1C] shadow-lg flex items-center gap-2 font-mono text-xs font-medium tracking-wide transition-colors cursor-pointer"
         aria-label={isOpen ? "Close chat" : "Open chat"}
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
+        {isOpen ? (
+          <>
+            <X size={16} />
+            <span>CLOSE</span>
+          </>
+        ) : (
+          <>
+            <MessageSquare size={15} />
+            <span>ASK BOT</span>
+          </>
+        )}
       </motion.button>
     </div>
   );
