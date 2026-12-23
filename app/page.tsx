@@ -83,6 +83,7 @@ import {
   FaHtml5,
   FaReact,
   FaNodeJs,
+  FaAws,
 } from "react-icons/fa";
 import { FaGolang } from "react-icons/fa6";
 import {
@@ -95,20 +96,41 @@ import {
   SiScikitlearn,
   SiPytorch,
   SiTensorflow,
+  SiKeras,
   SiOpencv,
   SiExpress,
+  SiSpringboot,
   SiAxios,
   SiTailwindcss,
-  SiLooker,
+  SiGoogledatastudio,
   SiTableau,
   SiGooglesheets,
   SiPostman,
+  SiDatabricks,
+  SiApachespark,
+  SiApacheairflow,
+  SiDocker,
+  SiKubernetes,
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 import { RiNextjsFill, RiFileExcel2Fill } from "react-icons/ri";
 import { DiVisualstudio } from "react-icons/di";
 import { IoLogoJavascript, IoLogoCss3 } from "react-icons/io5";
 import { ArrowUpRight, Mail, MapPin, Briefcase } from "lucide-react";
+
+const MicrosoftFabricIcon = ({ size = 20 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M5.4 17.6c-.9.3-1.6 1.1-1.6 2.1 0 1.2 1 2.1 2.2 2.1.4 0 .8-.1 1.2-.3l9.2-3.7c1.4-.6 2.3-1.9 2.3-3.4v-.5l-13.3 3.7z" opacity="0.55" />
+    <path d="M4.3 12.2c-.8.4-1.3 1.2-1.3 2.1v4.4c0-.9.6-1.7 1.5-2l12.4-3.5c1.7-.5 2.9-2 2.9-3.8V8.2L4.3 12.2z" opacity="0.8" />
+    <path d="M7.6 3.2C5.2 3.8 3.5 6 3.5 8.5v5.1c0-.9.6-1.7 1.5-2l13.2-3.7c1.4-.4 2.3-1.7 2.3-3.1 0-1.6-1.5-2.7-3.1-2.3L7.6 3.2z" />
+  </svg>
+);
 
 export default function Home() {
   const projects = [
@@ -811,9 +833,9 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
           {/* Languages */}
-          <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
+          <div className="lg:col-span-2 rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
             <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-200/80 dark:border-zinc-800/80">
               <h3 className="font-display text-base font-bold text-[#111111] dark:text-white">
                 Languages
@@ -837,12 +859,12 @@ export default function Home() {
           </div>
 
           {/* AI / ML */}
-          <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
+          <div className="lg:col-span-2 rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
             <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-200/80 dark:border-zinc-800/80">
               <h3 className="font-display text-base font-bold text-[#111111] dark:text-white">
                 AI &amp; Data Science
               </h3>
-              <span className="font-mono text-[10px] text-zinc-400">02/06</span>
+              <span className="font-mono text-[10px] text-zinc-400">02/07</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <SkillIcon name="NumPy" href="https://numpy.org/" colorClass="hover:text-blue-500" icon={<SiNumpy size={20} />} />
@@ -850,41 +872,62 @@ export default function Home() {
               <SkillIcon name="Scikit-Learn" href="https://scikit-learn.org/" colorClass="hover:text-amber-500" icon={<SiScikitlearn size={20} />} />
               <SkillIcon name="PyTorch" href="https://pytorch.org/" colorClass="hover:text-rose-500" icon={<SiPytorch size={20} />} />
               <SkillIcon name="TensorFlow" href="https://www.tensorflow.org/" colorClass="hover:text-orange-500" icon={<SiTensorflow size={20} />} />
+              <SkillIcon name="Keras" href="https://keras.io/" colorClass="hover:text-red-600" icon={<SiKeras size={20} />} />
               <SkillIcon name="OpenCV" href="https://opencv.org/" colorClass="hover:text-emerald-500" icon={<SiOpencv size={20} />} />
             </div>
           </div>
 
-          {/* Web */}
-          <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
+          {/* Web & Backend */}
+          <div className="lg:col-span-2 rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
             <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-200/80 dark:border-zinc-800/80">
               <h3 className="font-display text-base font-bold text-[#111111] dark:text-white">
-                Web Stack
+                Web &amp; Backend
               </h3>
-              <span className="font-mono text-[10px] text-zinc-400">03/06</span>
+              <span className="font-mono text-[10px] text-zinc-400">03/07</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <SkillIcon name="React" href="https://react.dev/" colorClass="hover:text-cyan-400" icon={<FaReact size={22} />} />
               <SkillIcon name="Next.js" href="https://nextjs.org/" colorClass="hover:text-black dark:hover:text-white" icon={<RiNextjsFill size={22} />} />
               <SkillIcon name="Node.js" href="https://nodejs.org/" colorClass="hover:text-emerald-500" icon={<FaNodeJs size={22} />} />
               <SkillIcon name="Express" href="https://expressjs.com/" colorClass="hover:text-black dark:hover:text-white" icon={<SiExpress size={20} />} />
+              <SkillIcon name="Spring Boot" href="https://spring.io/projects/spring-boot" colorClass="hover:text-emerald-500" icon={<SiSpringboot size={20} />} />
               <SkillIcon name="Axios" href="https://axios-http.com/" colorClass="hover:text-purple-500" icon={<SiAxios size={20} />} />
               <SkillIcon name="Tailwind CSS" href="https://tailwindcss.com/" colorClass="hover:text-cyan-500" icon={<SiTailwindcss size={20} />} />
             </div>
           </div>
 
-          {/* Tools */}
-          <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
+          {/* Cloud, Data Eng & DevOps */}
+          <div className="lg:col-span-3 rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
+            <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-200/80 dark:border-zinc-800/80">
+              <h3 className="font-display text-base font-bold text-[#111111] dark:text-white">
+                Cloud, Data Eng &amp; DevOps
+              </h3>
+              <span className="font-mono text-[10px] text-zinc-400">04/07</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <SkillIcon name="AWS" href="https://aws.amazon.com/" colorClass="hover:text-amber-500" icon={<FaAws size={23} />} />
+              <SkillIcon name="Microsoft Fabric" href="https://www.microsoft.com/en-us/microsoft-fabric" colorClass="hover:text-teal-500" icon={<MicrosoftFabricIcon size={20} />} />
+              <SkillIcon name="Databricks" href="https://www.databricks.com/" colorClass="hover:text-red-500" icon={<SiDatabricks size={20} />} />
+              <SkillIcon name="PySpark" href="https://spark.apache.org/docs/latest/api/python/" colorClass="hover:text-orange-500" icon={<SiApachespark size={20} />} />
+              <SkillIcon name="Apache Airflow" href="https://airflow.apache.org/" colorClass="hover:text-sky-500" icon={<SiApacheairflow size={20} />} />
+              <SkillIcon name="Docker" href="https://www.docker.com/" colorClass="hover:text-blue-500" icon={<SiDocker size={22} />} />
+              <SkillIcon name="Kubernetes" href="https://kubernetes.io/" colorClass="hover:text-blue-600" icon={<SiKubernetes size={20} />} />
+            </div>
+          </div>
+
+          {/* Tools & BI */}
+          <div className="md:col-span-2 lg:col-span-3 rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors">
             <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-200/80 dark:border-zinc-800/80">
               <h3 className="font-display text-base font-bold text-[#111111] dark:text-white">
                 Tools &amp; BI
               </h3>
-              <span className="font-mono text-[10px] text-zinc-400">04/07</span>
+              <span className="font-mono text-[10px] text-zinc-400">05/07</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <SkillIcon name="GitHub" href="https://github.com/Saksit-Jittasopee" colorClass="hover:text-black dark:hover:text-white" icon={<FaGithub size={20} />} />
               <SkillIcon name="VS Code" href="https://visualstudio.microsoft.com/" colorClass="hover:text-blue-500" icon={<DiVisualstudio size={22} />} />
               <SkillIcon name="Excel" href="https://www.microsoft.com/en-us/microsoft-365/excel" colorClass="hover:text-emerald-500" icon={<RiFileExcel2Fill size={20} />} />
-              <SkillIcon name="Looker Studio" href="https://lookerstudio.google.com/" colorClass="hover:text-blue-500" icon={<SiLooker size={20} />} />
+              <SkillIcon name="Data Studio" href="https://lookerstudio.google.com/" colorClass="hover:text-blue-500" icon={<SiGoogledatastudio size={20} />} />
               <SkillIcon name="Google Sheets" href="https://sheets.google.com/" colorClass="hover:text-emerald-500" icon={<SiGooglesheets size={20} />} />
               <SkillIcon name="Tableau" href="https://www.tableau.com/" colorClass="hover:text-blue-500" icon={<SiTableau size={20} />} />
               <SkillIcon name="Postman" href="https://www.postman.com/" colorClass="hover:text-orange-500" icon={<SiPostman size={20} />} />

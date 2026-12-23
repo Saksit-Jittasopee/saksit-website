@@ -20,10 +20,10 @@ const CV = () => {
         rel="noopener noreferrer"
         className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg font-medium text-sm text-[#111111] dark:text-zinc-200 bg-white/80 dark:bg-zinc-900/80 border border-zinc-300 dark:border-zinc-700/90 hover:border-[#111111] dark:hover:border-zinc-400 transition-all duration-200 cursor-pointer"
       >
-        <span>Preview Resume</span>
+        <span>Preview CV</span>
         <ArrowUpRight
           size={15}
-          className="text-zinc-500 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+          className="text-zinc-500 group-hover:text-[#0055FF] dark:group-hover:text-[#60A5FA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
         />
       </a>
     </div>
