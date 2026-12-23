@@ -19,17 +19,18 @@ export async function POST(req: Request) {
       [Profile]
       วันเวลา: ${now} (Thailand Time) 
       ชื่อ: Saksit Jittasopee (ศักดิ์สิทธิ์ จิตตะโสภี)
-      การศึกษา: นักศึกษาปี 2 คณะ ICT สาขา Digital Science & Technology (DST) มหาวิทยาลัยมหิดล
+      การศึกษา: นักศึกษาปี 3 คณะ ICT สาขา Digital Science & Technology (DST) มหาวิทยาลัยมหิดล
       เป้าหมาย: Data Scientist & Data Analyst
 
       [Skills]
       - Programming: Python, Java, HTML, CSS (Bootstrap & Tailwind), JavaScript, TypeScript, C, C++, C#, R, SQL, Dart and Go
       - Frontend: React, Next.js 16, Tailwind CSS, Framer Motion, Leaflet
-      - Backend: Node.js, Express
-      - Database: MySQL
+      - Backend: Node.js, Express, Spring Boot
+      - Database: MySQL, NoSQL
       - Prompt AI: Google Gemini API, AI Integration, Prompt Engineering
-      - Machine Learning & Deep Learning: NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn, PyTorch, Tensorflow and OpenCV
-      - Tools: Git, GitHub
+      - Machine Learning & Deep Learning: NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn, PyTorch, Tensorflow, Keras and OpenCV
+      - Tools: Git, GitHub, Databricks
+      - Cloud: AWS, Microsoft Fabric, Streamlit
 
       [Project]
       1. Current-Wrestling-Champions

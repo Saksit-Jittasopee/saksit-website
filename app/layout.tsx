@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Saksit Jittasopee — Portfolio",
+  title: "Saksit Jittasopee - Portfolio",
   description:
     "Personal portfolio of Saksit Jittasopee: Data Science, Machine Learning, and Software Engineering at Faculty of ICT, Mahidol University.",
 };
