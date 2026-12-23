@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from 'react';
-import Image, { StaticImageData } from 'next/image';
-import { FaGithub } from 'react-icons/fa';
-import { FaRegFilePdf } from "react-icons/fa6";
-import { LuMaximize2 } from "react-icons/lu";
-import ImageModal from './ImageModal';
+import { useState } from "react";
+import Image, { StaticImageData } from "next/image";
+import { FaGithub } from "react-icons/fa";
+import { FileText, Maximize2, ArrowUpRight } from "lucide-react";
+import ImageModal from "./ImageModal";
 
 interface ProjectCardProps {
   title: string;
@@ -14,95 +13,126 @@ interface ProjectCardProps {
   link: string;
   imageFile: string;
   tags: string[];
+  index?: number;
 }
 
-const ProjectCard = ({ title, description, imageSrc, link, imageFile, tags }: ProjectCardProps) => {
+const ProjectCard = ({
+  title,
+  description,
+  imageSrc,
+  link,
+  imageFile,
+  tags,
+  index,
+}: ProjectCardProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const formattedIndex =
+    typeof index === "number" ? String(index + 1).padStart(2, "0") : null;
 
   return (
     <>
-      <div className="flex flex-col h-full rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 overflow-hidden group/card">
-        
-        {/* Full Image Container - contain fit to show 100% of the image */}
-        <div 
+      <article className="group/card flex flex-col h-full rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-zinc-500 dark:hover:border-zinc-600 transition-all duration-200 overflow-hidden">
+        {/* Exhibition Image Stage - 100% uncropped */}
+        <div
           onClick={() => setIsModalOpen(true)}
-          className="relative h-56 sm:h-64 w-full bg-slate-50 dark:bg-slate-900/60 p-3 flex items-center justify-center overflow-hidden border-b border-slate-100 dark:border-slate-700/50 cursor-pointer group"
-          title="Click to view full image"
+          className="relative h-56 sm:h-60 w-full bg-matte-dots border-b border-zinc-200/90 dark:border-zinc-800/90 p-3.5 cursor-pointer overflow-hidden group/img"
+          title="Click to inspect full image"
         >
-          <Image
-            src={imageSrc}
-            alt={title}
-            fill 
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            style={{ objectFit: 'contain' }}
-            className="p-1 transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="absolute top-3 right-3 bg-slate-900/70 hover:bg-slate-900 text-white px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity backdrop-blur-xs shadow-sm">
-            <LuMaximize2 size={13} />
-            <span>Full Image</span>
+          {/* Subtle corner register marks */}
+          <span className="pointer-events-none absolute top-2 left-2 w-2 h-2 border-t border-l border-zinc-400/60 dark:border-zinc-600/60" />
+          <span className="pointer-events-none absolute top-2 right-2 w-2 h-2 border-t border-r border-zinc-400/60 dark:border-zinc-600/60" />
+          <span className="pointer-events-none absolute bottom-2 left-2 w-2 h-2 border-b border-l border-zinc-400/60 dark:border-zinc-600/60" />
+          <span className="pointer-events-none absolute bottom-2 right-2 w-2 h-2 border-b border-r border-zinc-400/60 dark:border-zinc-600/60" />
+
+          <div className="relative w-full h-full">
+            <Image
+              src={imageSrc}
+              alt={title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              style={{ objectFit: "contain" }}
+              className="transition-transform duration-300 ease-out group-hover/img:scale-[1.03]"
+            />
           </div>
+
+          {/* Index badge (top-left) */}
+          {formattedIndex && (
+            <span className="absolute top-3 left-3 font-mono text-[10px] font-medium tracking-wider px-2 py-0.5 rounded bg-white/90 dark:bg-[#09090B]/85 text-zinc-600 dark:text-zinc-400 border border-zinc-200/80 dark:border-zinc-800 backdrop-blur-xs">
+              PRJ/{formattedIndex}
+            </span>
+          )}
+
+          {/* Subtle Expand Trigger (bottom-right) */}
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#111111]/80 dark:bg-zinc-900/90 text-white border border-white/10 font-mono text-[10px] tracking-wide opacity-80 sm:opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 backdrop-blur-xs">
+            <Maximize2 size={11} />
+            <span>ZOOM</span>
+          </span>
         </div>
 
-        {/* Content */}
-        <div className="p-5 sm:p-6 flex flex-col flex-grow">
-          <h3 className="text-xl font-bold mb-2.5 text-slate-900 dark:text-white line-clamp-2">
+        {/* Body */}
+        <div className="p-5 flex flex-col flex-grow">
+          <h3 className="font-display text-lg sm:text-[19px] font-bold tracking-tight text-[#111111] dark:text-white group-hover/card:text-[#FF4D1C] dark:group-hover/card:text-[#FF5522] transition-colors mb-2.5 leading-snug">
             {title}
           </h3>
-          
-          <div className="h-28 sm:h-32 overflow-y-auto card-scroll pr-1.5 mb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+
+          {/* Full Scrollable Description */}
+          <div className="h-28 overflow-y-auto card-scroll pr-2 mb-4 text-[13.5px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
             <p>{description}</p>
           </div>
 
-          {/* Tags */}
+          {/* Technical Tags */}
           <div className="flex flex-wrap gap-1.5 mb-5">
-            {tags.map((tag, index) => (
-              <span 
-                key={index} 
-                className="px-2.5 py-0.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md dark:bg-blue-950/40 dark:border-blue-800/50 dark:text-blue-300"
+            {tags.map((tag, idx) => (
+              <span
+                key={idx}
+                className="font-mono text-[11px] px-2 py-0.5 rounded border border-zinc-200/90 dark:border-zinc-800 bg-[#F7F6F2] dark:bg-[#17171B] text-zinc-700 dark:text-zinc-300"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          {/* Action Links */}
-          <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-700/50 mt-auto">
-            {link && (
-              <a
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-200 transition-colors"
-              >
-                <FaGithub size={14} />
-                <span>GitHub</span>
-              </a>
-            )}
+          {/* Action Footer */}
+          <div className="flex items-center justify-between gap-2 pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800/80 mt-auto">
+            <div className="flex items-center gap-2 flex-wrap">
+              {link && (
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-md bg-[#111111] text-white dark:bg-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white transition-colors"
+                >
+                  <FaGithub size={13} />
+                  <span>Code</span>
+                  <ArrowUpRight size={12} />
+                </a>
+              )}
 
-            {imageFile && (
-              <a
-                href={imageFile}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 dark:text-blue-300 transition-colors"
-              >
-                <FaRegFilePdf size={14} />
-                <span>Document</span>
-              </a>
-            )}
+              {imageFile && (
+                <a
+                  href={imageFile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-md border border-zinc-300/90 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 hover:border-[#111111] dark:hover:border-zinc-400 hover:text-[#111111] dark:hover:text-white transition-colors"
+                >
+                  <FileText size={13} />
+                  <span>PDF</span>
+                </a>
+              )}
+            </div>
 
             <button
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 dark:text-emerald-300 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-[#FF4D1C] dark:hover:text-[#FF5522] transition-colors cursor-pointer shrink-0"
             >
-              <LuMaximize2 size={13} />
-              <span>Full Image</span>
+              <Maximize2 size={12} />
+              <span>View</span>
             </button>
           </div>
         </div>
-      </div>
+      </article>
 
-      {/* Lightbox Modal */}
       <ImageModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
