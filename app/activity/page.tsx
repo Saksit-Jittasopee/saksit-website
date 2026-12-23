@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ActivityCard from "@/components/ActivityCard";
-import { MdLocalActivity } from "react-icons/md";
+import ActivitiesView, { ActivityItem } from "@/components/ActivitiesView";
 
 import themall from "@/public/assets/Activity/themall.png";
 import synergy from "@/public/assets/Activity/synergy.png";
@@ -24,139 +23,177 @@ import themall_hack from "@/public/assets/Activity/themall_hackathon.jpg";
 import true_decoding from "@/public/assets/Activity/True-Decoding-Digital-Transformation-Business-Value.jpg";
 
 export const metadata = {
-  title: 'Activities - Saksit Jittasopee',
-  description: 'Academic seminars, industrial study visits, competitions, and extracurricular workshops attended by Saksit Jittasopee.',
+  title: "Activities — Saksit Jittasopee",
+  description:
+    "Academic seminars, industrial study visits, competitions, and extracurricular workshops attended by Saksit Jittasopee.",
 };
 
 export default function Activities() {
-  const activities = [
+  const activities: ActivityItem[] = [
     {
-      title: "The Mall Group x Mahidol University",
-      description: "I attended a seminar under The Mall Group, together with the Faculty of ICT, Mahidol University under the TMG University Networking: MUICT-AST The Series on the topic “Future-Proof Marketing: Loyalty / AI / Sustainability.”",
-      imageSrc: themall,
-    },
-    {
-      title: "Study Visit at Synergy Group",
-      description: "I attended a study visit to the Synergy Technology Co., Ltd., for first-year students from the Bachelor of Science in Digital Science and Technology (DST Thai Program) as a part of 'Industry Problems and Experiences 1' courses. The visit mostly was about IoT & Smart Technologies talks.",
-      imageSrc: synergy,
-    },
-    {
-      title: "MFEG Company Lecture",
-      description: "I attended a special lecture entitled “The Endless Journey: Lifelong Learning in the Era of Artificial Intelligence.” by Mr. Damrongsak Reetanon, Chief Infrastructure and Integration Officer of MFEC Public Company Limited.",
-      imageSrc: mfeg,
-    },
-    {
-      title: "PEOPLE INNOVATE Co. Lecture",
-      description: "I attended special lecture entitled “Strategic Thinking in Real Life.” by Ms. Theresa Mathawaphan, CEO and Co-founder of PEOPLE INNOVATE Co., Ltd., as the guest speaker. It's about a planning and strategic thinking in workplace.",
-      imageSrc: people_innovation,
-    },
-    {
-      title: "Mahidol AI Day",
-      description: "I attended a Mahidol AI Day event which is a seminar event features by SCB InnovestX, Central Retail and more. It's a MOU Signing between Mahidol University and other companies, held an event, and special talks about AI Topic.",
-      imageSrc: ai_day,
-    },
-    {
-      title: "ICT Mahidol x 1 Moby: Unlock Your Resume’s Potential: Design and Content Essentials",
-      description: "I attended a special talk about how to designed your resume for job application or salary increased, and how does your resume look in HR view by 1Moby x ICT Mahidol. Which involved a resume presentation and suggestion for each person.",
-      imageSrc: event_1moby,
-    },
-    {
-      title: "Skill for the Top: Enhancing Project Management Techniques to Tackle Challenges",
-      description: "I attended an academic seminar about how to equip participants with foundational knowledge in project management and strategies for addressing challenges encountered during project execution by ICT Alumni.",
-      imageSrc: skill_to_the_top,
-    },
-    {
-      title: "IT Audit in Compliance with Cybersecurity Standard ISO/IEC 27001",
-      description: "I attended a seminar about IT auditing based on the ISO/IEC 27001 standard, in collaboration with ICT Cybersecurity Club. Which involved a group project and problem solving.",
-      imageSrc: it_audit,
-    },
-    {
-      title: "ICT Mahidol hosted a special talk on “Software Engineering”",
-      description: "During the lecture, Mr. Anuchit shared insights on working in software engineering and what it takes to be a successful software engineer. The event was attended by first-year students from the Bachelor of Science in DST Thai Program.",
-      imageSrc: soft_en,
-    },
-    {
-      title: "ICT Mahidol organized a special talk on “Data Science”",
-      description: "During the lecture, Mr. Kan Ouivirach, Data Product Developer & Technical Coach from ODD-E (Thailand) Co., Ltd., shared fundamental knowledge of Data Science and various data management processes with students from DST.",
-      imageSrc: data_science,
-    },
-    {
-      title: "Study Visit at SCGJWD Logistics",
-      description: "I attended a study visit to the SCGJWD Logistics Public Company Limited, for second-year students from the Bachelor of Science in Digital Science and Technology (DST Thai Program).",
-      imageSrc: scg_jwd,
-    },
-    {
-      title: "SEC Lecture",
-      description: "I attended special lecture entitled “Data Engineering, Analytics and Architecture of the Office of the Securities and Exchange Commission (SEC).” by Dr. Cherdsak Kingkan, Assistant Director (Data Engineering and Analytics Team) of the Securities and Exchange Commission (SEC), as the guest speaker.",
-      imageSrc: sec_data_en,
-    },
-    {
-      title: "Study Visit at Bank of Thailand",
-      description: "I attended a study visit to the Bank of Thailand, for second-year students from the Bachelor of Science in Digital Science and Technology (DST Thai Program). The visit mostly talk about what is bank working behind the scenes.",
-      imageSrc: bank,
-    },
-    {
-      title: "iTAX Lecture",
-      description: "I attended a special lecture entitled “Product Development: How to Make It Memorable.” by Asst. Prof. Dr. Mickey Yutthana Srisavat, CEO and Founder of iTAX Incorporation Co., Ltd.",
-      imageSrc: itax,
-    },
-    {
-      title: "TCC Group Lecture",
-      description: "I attended a special lecture entitled “Smart Factory.” by TCC Technology Co., Ltd. The talk was mostly about an IoT Technologies, Smart Tools and what did TCC was about and working on. The Internship from TCC.",
-      imageSrc: tcc,
-    },
-    {
-      title: "PricewaterhouseCoopers Lecture",
-      description: "I attended a special lecture entitled “Life & Career as Cyber Security Consultant.” Ms. Thanika Chiengthong, Cybersecurity Consultant Manager at PricewaterhouseCoopers Holding (Thailand) Co., Ltd.",
-      imageSrc: pricewatercooper,
-    },
-    {
-      title: "ASCE Hackathon 2026",
-      description: "I participated in ASCE Hackathon 2026 organized by Siriraj Hospital X ICT Mahidol. It’s about create a deep learning model for CAC Score and submit in streamlit for the most F1-Score. Our team finished 9th place in the event.",
-      imageSrc: asce,
+      title: "MUICT X The Mall Hackathon 2026",
+      description:
+        "I participated in MUICT X The Mall Hackathon 2026 organized by MUICT and The Mall. It’s about building tech solutions for real retail challenges integrating ESG and Net Zero goals.",
+      imageSrc: themall_hack,
+      category: "Hackathons",
     },
     {
       title: "True Decoding Digital Platform",
-      description: "I attended a special lecture entitled “Decoding Digital Transformation & Business Value. held by True LAB and True Digital Academy in partnership with ICT Mahidol",
+      description:
+        "I attended a special lecture entitled “Decoding Digital Transformation & Business Value.” held by True LAB and True Digital Academy in partnership with ICT Mahidol.",
       imageSrc: true_decoding,
+      category: "Lectures & Workshops",
     },
     {
-      title: "MUICT X The Mall Hackathon 2026",
-      description: "I participated in MUICT X The Mall Hackathon 2026 organized by MUICT and The Mall. It’s about building tech solutions for real retail challenges integrating ESG and Net Zero goals.",
-      imageSrc: themall_hack,
+      title: "ASCE Hackathon 2026",
+      description:
+        "I participated in ASCE Hackathon 2026 organized by Siriraj Hospital X ICT Mahidol. It’s about create a deep learning model for CAC Score and submit in streamlit for the most F1-Score. Our team finished 9th place in the event.",
+      imageSrc: asce,
+      category: "Hackathons",
+    },
+    {
+      title: "PricewaterhouseCoopers Lecture",
+      description:
+        "I attended a special lecture entitled “Life & Career as Cyber Security Consultant.” Ms. Thanika Chiengthong, Cybersecurity Consultant Manager at PricewaterhouseCoopers Holding (Thailand) Co., Ltd.",
+      imageSrc: pricewatercooper,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "TCC Group Lecture",
+      description:
+        "I attended a special lecture entitled “Smart Factory.” by TCC Technology Co., Ltd. The talk was mostly about an IoT Technologies, Smart Tools and what did TCC was about and working on. The Internship from TCC.",
+      imageSrc: tcc,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "iTAX Lecture",
+      description:
+        "I attended a special lecture entitled “Product Development: How to Make It Memorable.” by Asst. Prof. Dr. Mickey Yutthana Srisavat, CEO and Founder of iTAX Incorporation Co., Ltd.",
+      imageSrc: itax,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "Study Visit at Bank of Thailand",
+      description:
+        "I attended a study visit to the Bank of Thailand, for second-year students from the Bachelor of Science in Digital Science and Technology (DST Thai Program). The visit mostly talk about what is bank working behind the scenes.",
+      imageSrc: bank,
+      category: "Study Visits",
+    },
+    {
+      title: "SEC Lecture",
+      description:
+        "I attended special lecture entitled “Data Engineering, Analytics and Architecture of the Office of the Securities and Exchange Commission (SEC).” by Dr. Cherdsak Kingkan, Assistant Director (Data Engineering and Analytics Team) of the Securities and Exchange Commission (SEC), as the guest speaker.",
+      imageSrc: sec_data_en,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "Study Visit at SCGJWD Logistics",
+      description:
+        "I attended a study visit to the SCGJWD Logistics Public Company Limited, for second-year students from the Bachelor of Science in Digital Science and Technology (DST Thai Program).",
+      imageSrc: scg_jwd,
+      category: "Study Visits",
+    },
+    {
+      title: "ICT Mahidol organized a special talk on “Data Science”",
+      description:
+        "During the lecture, Mr. Kan Ouivirach, Data Product Developer & Technical Coach from ODD-E (Thailand) Co., Ltd., shared fundamental knowledge of Data Science and various data management processes with students from DST.",
+      imageSrc: data_science,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "ICT Mahidol hosted a special talk on “Software Engineering”",
+      description:
+        "During the lecture, Mr. Anuchit shared insights on working in software engineering and what it takes to be a successful software engineer. The event was attended by first-year students from the Bachelor of Science in DST Thai Program.",
+      imageSrc: soft_en,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "IT Audit in Compliance with Cybersecurity Standard ISO/IEC 27001",
+      description:
+        "I attended a seminar about IT auditing based on the ISO/IEC 27001 standard, in collaboration with ICT Cybersecurity Club. Which involved a group project and problem solving.",
+      imageSrc: it_audit,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "Skill for the Top: Enhancing Project Management Techniques to Tackle Challenges",
+      description:
+        "I attended an academic seminar about how to equip participants with foundational knowledge in project management and strategies for addressing challenges encountered during project execution by ICT Alumni.",
+      imageSrc: skill_to_the_top,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "ICT Mahidol x 1 Moby: Unlock Your Resume’s Potential: Design and Content Essentials",
+      description:
+        "I attended a special talk about how to designed your resume for job application or salary increased, and how does your resume look in HR view by 1Moby x ICT Mahidol. Which involved a resume presentation and suggestion for each person.",
+      imageSrc: event_1moby,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "Mahidol AI Day",
+      description:
+        "I attended a Mahidol AI Day event which is a seminar event features by SCB InnovestX, Central Retail and more. It's a MOU Signing between Mahidol University and other companies, held an event, and special talks about AI Topic.",
+      imageSrc: ai_day,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "PEOPLE INNOVATE Co. Lecture",
+      description:
+        "I attended special lecture entitled “Strategic Thinking in Real Life.” by Ms. Theresa Mathawaphan, CEO and Co-founder of PEOPLE INNOVATE Co., Ltd., as the guest speaker. It's about a planning and strategic thinking in workplace.",
+      imageSrc: people_innovation,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "MFEG Company Lecture",
+      description:
+        "I attended a special lecture entitled “The Endless Journey: Lifelong Learning in the Era of Artificial Intelligence.” by Mr. Damrongsak Reetanon, Chief Infrastructure and Integration Officer of MFEC Public Company Limited.",
+      imageSrc: mfeg,
+      category: "Lectures & Workshops",
+    },
+    {
+      title: "Study Visit at Synergy Group",
+      description:
+        "I attended a study visit to the Synergy Technology Co., Ltd., for first-year students from the Bachelor of Science in Digital Science and Technology (DST Thai Program) as a part of 'Industry Problems and Experiences 1' courses. The visit mostly was about IoT & Smart Technologies talks.",
+      imageSrc: synergy,
+      category: "Study Visits",
+    },
+    {
+      title: "The Mall Group x Mahidol University",
+      description:
+        "I attended a seminar under The Mall Group, together with the Faculty of ICT, Mahidol University under the TMG University Networking: MUICT-AST The Series on the topic “Future-Proof Marketing: Loyalty / AI / Sustainability.”",
+      imageSrc: themall,
+      category: "Lectures & Workshops",
     },
   ];
 
   return (
-    <div className='min-h-screen flex flex-col bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100'>
+    <div className="min-h-screen flex flex-col bg-[#F4F3EF] dark:bg-[#09090B] text-[#111111] dark:text-[#F4F4F5]">
       <Navbar />
-      
-      <main className="flex-grow pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        {/* Header Section */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 text-sm font-semibold mb-4">
-            <MdLocalActivity size={18} />
-            <span>Experience</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
-            My <span className="text-blue-600 dark:text-blue-400">Activities</span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Workshops, industrial study visits, hackathons, and guest lectures from top industry leaders.
-          </p>
-        </div>
 
-        {/* Responsive Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {activities.map((activity, index) => (
-            <ActivityCard
-              key={index}
-              title={activity.title}
-              description={activity.description}
-              imageSrc={activity.imageSrc}
-            />
-          ))}
+      {/* Editorial Page Header */}
+      <section className="relative pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-zinc-300/70 dark:border-zinc-800/80 bg-studio-grid">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F3EF] dark:from-[#09090B] to-transparent" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-2">
+                04 // Field Log
+              </span>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] dark:text-white">
+                Activities<span className="text-[#FF4D1C]">.</span>
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Hackathons, industrial study visits, and guest lectures with engineering and data leaders across Thailand.
+              </p>
+            </div>
+            <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">
+              TOTAL // <span className="text-[#111111] dark:text-white font-semibold">{activities.length} EVENTS</span>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <main className="flex-grow py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <ActivitiesView activities={activities} />
       </main>
 
       <Footer />
