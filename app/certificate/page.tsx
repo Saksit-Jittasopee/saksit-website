@@ -226,11 +226,11 @@ export default function Certificate() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-2">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-2">
                 03 // Credentials
               </span>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] dark:text-white">
-                Certificates<span className="text-[#FF4D1C]">.</span>
+                Certificates<span className="text-[#0055FF] dark:text-[#4F8BFF]">.</span>
               </h1>
               <p className="mt-3 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 Verified credentials, digital badges, and course accreditations across AWS, Databricks, IBM, Cisco, and Mahidol University.

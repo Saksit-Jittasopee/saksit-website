@@ -29,11 +29,11 @@ export default function Navbar() {
           <Link href="/" className="group flex items-center gap-3">
             <span className="relative w-8 h-8 rounded-lg bg-[#111111] dark:bg-white text-white dark:text-[#09090B] font-display font-bold text-sm tracking-tight flex items-center justify-center transition-transform duration-200 group-hover:-rotate-3">
               SJ
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FF4D1C] ring-2 ring-[#F4F3EF] dark:ring-[#09090B]" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#0055FF] ring-2 ring-[#F4F3EF] dark:ring-[#09090B]" />
             </span>
             <div className="flex flex-col leading-none">
               <span className="font-display font-bold text-base tracking-tight text-[#111111] dark:text-white">
-                SAKSIT<span className="text-[#FF4D1C]">.</span>
+                SAKSIT<span className="text-[#0055FF] dark:text-[#4F8BFF]">.</span>
               </span>
               <span className="font-mono text-[10px] tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
                 DST // MUICT
@@ -58,7 +58,7 @@ export default function Navbar() {
                   <span
                     className={`font-mono text-[10px] transition-colors ${
                       active
-                        ? "text-[#FF4D1C]"
+                        ? "text-[#0055FF] dark:text-[#4F8BFF]"
                         : "text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-600 dark:group-hover:text-zinc-400"
                     }`}
                   >
@@ -66,7 +66,7 @@ export default function Navbar() {
                   </span>
                   <span>{link.name}</span>
                   {active && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D1C] ml-0.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF] ml-0.5" />
                   )}
                 </Link>
               );
@@ -108,14 +108,14 @@ export default function Navbar() {
                   <span className="flex items-center gap-3">
                     <span
                       className={`font-mono text-xs ${
-                        active ? "text-[#FF4D1C]" : "text-zinc-400 dark:text-zinc-500"
+                        active ? "text-[#60A5FA] dark:text-[#0055FF]" : "text-zinc-400 dark:text-zinc-500"
                       }`}
                     >
                       {link.num}
                     </span>
                     <span>{link.name}</span>
                   </span>
-                  {active && <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D1C]" />}
+                  {active && <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA] dark:bg-[#0055FF]" />}
                 </Link>
               );
             })}

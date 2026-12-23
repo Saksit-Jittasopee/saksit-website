@@ -58,7 +58,7 @@ export default function ImageModal({
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-zinc-800/90 bg-[#121216]">
               <div className="min-w-0">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF5522] block mb-0.5">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#3B82F6] dark:text-[#60A5FA] block mb-0.5">
                   // INSPECT VIEW
                 </span>
                 <h3 className="font-display font-semibold text-base sm:text-lg text-white truncate">
@@ -78,7 +78,7 @@ export default function ImageModal({
                 </a>
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700/80 hover:border-[#FF5522] hover:bg-[#FF5522] text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700/80 hover:border-[#2563EB] hover:bg-[#2563EB] text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                   title="Close (Esc)"
                   aria-label="Close modal"
                 >

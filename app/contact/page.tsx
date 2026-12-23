@@ -68,11 +68,11 @@ export default function Contact() {
       <section className="relative pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-zinc-300/70 dark:border-zinc-800/80 bg-studio-grid">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F3EF] dark:from-[#09090B] to-transparent" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-2">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-2">
             06 // Channels
           </span>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] dark:text-white">
-            Contact<span className="text-[#FF4D1C]">.</span>
+            Contact<span className="text-[#0055FF] dark:text-[#4F8BFF]">.</span>
           </h1>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Open for internship discussions, collaborative projects, data science work, or a quick hello.
@@ -88,7 +88,7 @@ export default function Contact() {
             <div>
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-zinc-200/80 dark:border-zinc-800/80">
                 <div className="flex items-center gap-2">
-                  <Mail size={16} className="text-[#FF4D1C]" />
+                  <Mail size={16} className="text-[#0055FF] dark:text-[#4F8BFF]" />
                   <h2 className="font-display text-lg font-bold text-[#111111] dark:text-white">
                     Direct Email
                   </h2>
@@ -103,20 +103,20 @@ export default function Contact() {
                   <a
                     key={item.address}
                     href={`mailto:${item.address}`}
-                    className="group block p-3.5 rounded-lg border border-zinc-200/90 dark:border-zinc-800 bg-[#F7F6F2] dark:bg-[#16161A] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] transition-colors"
+                    className="group block p-3.5 rounded-lg border border-zinc-200/90 dark:border-zinc-800 bg-[#F7F6F2] dark:bg-[#16161A] hover:border-[#0055FF] dark:hover:border-[#3B82F6] transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <span className="font-mono text-[10px] tracking-wider text-zinc-500 block mb-0.5">
                           {item.label}
                         </span>
-                        <span className="text-sm font-medium text-[#111111] dark:text-zinc-100 group-hover:text-[#FF4D1C] dark:group-hover:text-[#FF5522] transition-colors break-all">
+                        <span className="text-sm font-medium text-[#111111] dark:text-zinc-100 group-hover:text-[#0055FF] dark:group-hover:text-[#60A5FA] transition-colors break-all">
                           {item.address}
                         </span>
                       </div>
                       <ArrowUpRight
                         size={15}
-                        className="shrink-0 text-zinc-400 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        className="shrink-0 text-zinc-400 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                       />
                     </div>
                   </a>
@@ -135,7 +135,7 @@ export default function Contact() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] p-5 sm:p-6 flex flex-col justify-between transition-all duration-150"
+                  className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#0055FF] dark:hover:border-[#3B82F6] p-5 sm:p-6 flex flex-col justify-between transition-all duration-150"
                 >
                   <div className="flex items-start justify-between mb-6">
                     <div className="w-11 h-11 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#F7F6F2] dark:bg-[#17171B] text-[#111111] dark:text-zinc-200 group-hover:bg-[#111111] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-[#09090B] flex items-center justify-center transition-colors">
@@ -143,11 +143,11 @@ export default function Contact() {
                     </div>
                     <ArrowUpRight
                       size={16}
-                      className="text-zinc-400 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                      className="text-zinc-400 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                     />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-bold text-[#111111] dark:text-white group-hover:text-[#FF4D1C] dark:group-hover:text-[#FF5522] transition-colors">
+                    <h3 className="font-display text-lg font-bold text-[#111111] dark:text-white group-hover:text-[#0055FF] dark:group-hover:text-[#60A5FA] transition-colors">
                       {item.title}
                     </h3>
                     <p className="font-mono text-xs text-zinc-500 mt-0.5">
@@ -164,7 +164,7 @@ export default function Contact() {
         <section className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-zinc-200/80 dark:border-zinc-800/80">
             <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#FF4D1C] mb-1">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] mb-1">
                 <MapPin size={13} />
                 <span>CAMPUS LOCATION</span>
               </span>

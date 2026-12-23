@@ -58,7 +58,7 @@ export default function ProjectsView({ projects }: { projects: ProjectItem[] }) 
                 <span>{cat}</span>
                 <span
                   className={`font-mono text-[10px] ${
-                    active ? "text-[#FF5522]" : "text-zinc-400 dark:text-zinc-500"
+                    active ? "text-[#60A5FA] dark:text-[#0055FF]" : "text-zinc-400 dark:text-zinc-500"
                   }`}
                 >
                   {count}
@@ -78,7 +78,7 @@ export default function ProjectsView({ projects }: { projects: ProjectItem[] }) 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by title or stack..."
-            className="w-full pl-9 pr-8 py-2 rounded-lg border border-zinc-300/80 dark:border-zinc-800 bg-white dark:bg-[#111114] text-xs text-[#111111] dark:text-white placeholder:text-zinc-400 focus:border-[#FF4D1C] dark:focus:border-[#FF5522] outline-none transition-colors"
+            className="w-full pl-9 pr-8 py-2 rounded-lg border border-zinc-300/80 dark:border-zinc-800 bg-white dark:bg-[#111114] text-xs text-[#111111] dark:text-white placeholder:text-zinc-400 focus:border-[#0055FF] dark:focus:border-[#3B82F6] outline-none transition-colors"
           />
           {query && (
             <button

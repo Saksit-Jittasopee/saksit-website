@@ -113,7 +113,7 @@ export default function ChatWidget() {
             {/* Header */}
             <div className="px-4 py-3 bg-[#111111] dark:bg-[#16161A] text-white border-b border-zinc-800 flex justify-between items-center">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-md bg-zinc-800 border border-zinc-700 flex items-center justify-center text-[#FF5522]">
+                <div className="w-7 h-7 rounded-md bg-zinc-800 border border-zinc-700 flex items-center justify-center text-[#3B82F6] dark:text-[#60A5FA]">
                   <Terminal size={14} />
                 </div>
                 <div>
@@ -186,12 +186,12 @@ export default function ChatWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about projects, skills..."
-                className="flex-1 px-3 py-2 bg-[#F4F3EF] dark:bg-[#18181C] border border-zinc-200 dark:border-zinc-800 rounded-lg text-sm focus:border-[#FF4D1C] dark:focus:border-[#FF5522] outline-none text-[#111111] dark:text-white placeholder:text-zinc-400 transition-colors"
+                className="flex-1 px-3 py-2 bg-[#F4F3EF] dark:bg-[#18181C] border border-zinc-200 dark:border-zinc-800 rounded-lg text-sm focus:border-[#0055FF] dark:focus:border-[#3B82F6] outline-none text-[#111111] dark:text-white placeholder:text-zinc-400 transition-colors"
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="w-9 h-9 rounded-lg bg-[#111111] dark:bg-white text-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-lg bg-[#111111] dark:bg-white text-white dark:text-[#09090B] hover:bg-[#0055FF] dark:hover:bg-[#2563EB] dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 aria-label="Send message"
               >
                 <Send size={15} />
@@ -205,7 +205,7 @@ export default function ChatWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="h-11 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#111111] dark:bg-white text-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white hover:border-[#FF4D1C] shadow-lg flex items-center gap-2 font-mono text-xs font-medium tracking-wide transition-colors cursor-pointer"
+        className="h-11 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#111111] dark:bg-white text-white dark:text-[#09090B] hover:bg-[#0055FF] dark:hover:bg-[#2563EB] dark:hover:text-white hover:border-[#0055FF] shadow-lg flex items-center gap-2 font-mono text-xs font-medium tracking-wide transition-colors cursor-pointer"
         aria-label={isOpen ? "Close chat" : "Open chat"}
       >
         {isOpen ? (

@@ -11,7 +11,7 @@ const SkillIcon: React.FC<SkillIconProps> = ({
   name,
   href,
   icon,
-  colorClass = "hover:text-[#FF4D1C]",
+  colorClass = "hover:text-[#0055FF] dark:text-[#4F8BFF]",
 }) => {
   return (
     <div className="relative group flex items-center justify-center">

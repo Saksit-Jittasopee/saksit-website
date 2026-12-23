@@ -72,7 +72,7 @@ const ProjectCard = ({
 
         {/* Body */}
         <div className="p-5 flex flex-col flex-grow">
-          <h3 className="font-display text-lg sm:text-[19px] font-bold tracking-tight text-[#111111] dark:text-white group-hover/card:text-[#FF4D1C] dark:group-hover/card:text-[#FF5522] transition-colors mb-2.5 leading-snug">
+          <h3 className="font-display text-lg sm:text-[19px] font-bold tracking-tight text-[#111111] dark:text-white group-hover/card:text-[#0055FF] dark:group-hover/card:text-[#60A5FA] transition-colors mb-2.5 leading-snug">
             {title}
           </h3>
 
@@ -101,7 +101,7 @@ const ProjectCard = ({
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-md bg-[#111111] text-white dark:bg-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-md bg-[#111111] text-white dark:bg-white dark:text-[#09090B] hover:bg-[#0055FF] dark:hover:bg-[#2563EB] dark:hover:text-white transition-colors"
                 >
                   <FaGithub size={13} />
                   <span>Code</span>
@@ -124,7 +124,7 @@ const ProjectCard = ({
 
             <button
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-[#FF4D1C] dark:hover:text-[#FF5522] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-[#0055FF] dark:hover:text-[#60A5FA] transition-colors cursor-pointer shrink-0"
             >
               <Maximize2 size={12} />
               <span>View</span>

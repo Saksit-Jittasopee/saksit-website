@@ -26,11 +26,11 @@ export default function Education() {
       <section className="relative pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-zinc-300/70 dark:border-zinc-800/80 bg-studio-grid">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F3EF] dark:from-[#09090B] to-transparent" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-2">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-2">
             05 // Academic &amp; Experience
           </span>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] dark:text-white">
-            Education<span className="text-[#FF4D1C]">.</span>
+            Education<span className="text-[#0055FF] dark:text-[#4F8BFF]">.</span>
           </h1>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Academic foundation in Digital Science &amp; Technology alongside industry internship experience.
@@ -43,7 +43,7 @@ export default function Education() {
         <section>
           <div className="flex items-center justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-3 mb-6">
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
-              <GraduationCap size={14} className="text-[#FF4D1C]" />
+              <GraduationCap size={14} className="text-[#0055FF] dark:text-[#4F8BFF]" />
               <span>DEGREES &amp; SCHOOLING</span>
             </span>
             <span className="font-mono text-xs text-zinc-500">2018 — PRESENT</span>
@@ -55,7 +55,7 @@ export default function Education() {
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                 <div className="md:col-span-3 flex flex-col justify-between">
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[#FF4D1C] block">
+                    <span className="font-mono text-xs font-semibold text-[#0055FF] dark:text-[#4F8BFF] block">
                       2024 — PRESENT
                     </span>
                     <span className="font-mono text-[11px] text-zinc-500 block mt-1">
@@ -85,7 +85,7 @@ export default function Education() {
                   </p>
 
                   <p className="font-mono text-xs text-zinc-500 flex items-center gap-1.5 mt-4">
-                    <MapPin size={13} className="text-[#FF4D1C]" />
+                    <MapPin size={13} className="text-[#0055FF] dark:text-[#4F8BFF]" />
                     <span>Salaya Campus, Nakhon Pathom, Thailand</span>
                   </p>
 
@@ -152,7 +152,7 @@ export default function Education() {
         <section>
           <div className="flex items-center justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-3 mb-6">
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
-              <Briefcase size={14} className="text-[#FF4D1C]" />
+              <Briefcase size={14} className="text-[#0055FF] dark:text-[#4F8BFF]" />
               <span>INDUSTRY EXPERIENCE</span>
             </span>
             <span className="font-mono text-xs text-zinc-500">INTERNSHIP</span>
@@ -161,7 +161,7 @@ export default function Education() {
           <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-6 sm:p-8 hover:border-zinc-500 dark:hover:border-zinc-600 transition-colors">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
               <div className="md:col-span-3">
-                <span className="font-mono text-xs font-semibold text-[#FF4D1C] block">
+                <span className="font-mono text-xs font-semibold text-[#0055FF] dark:text-[#4F8BFF] block">
                   JUN — JUL 2026
                 </span>
                 <span className="font-mono text-[11px] text-zinc-500 block mt-1">

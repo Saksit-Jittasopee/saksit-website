@@ -40,7 +40,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen font-sans bg-[#F4F3EF] text-[#111111] dark:bg-[#09090B] dark:text-[#F4F4F5] selection:bg-[#FF4D1C]/20 selection:text-[#E03E00] dark:selection:bg-[#FF5522]/30 dark:selection:text-[#FF8559] transition-colors duration-200 antialiased">
+      <body className="min-h-screen font-sans bg-[#F4F3EF] text-[#111111] dark:bg-[#09090B] dark:text-[#F4F4F5] selection:bg-[#0055FF]/20 selection:text-[#0044CC] dark:selection:bg-[#3B82F6]/30 dark:selection:text-[#93C5FD] transition-colors duration-200 antialiased">
         <Providers>
           {children}
           <ChatWidget />

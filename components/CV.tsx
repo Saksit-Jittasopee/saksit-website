@@ -8,7 +8,7 @@ const CV = () => {
         download="Saksit_CV.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-lg font-medium text-sm bg-[#111111] text-white dark:bg-white dark:text-[#09090B] hover:bg-[#FF4D1C] dark:hover:bg-[#FF5522] dark:hover:text-white transition-all duration-200 cursor-pointer"
+        className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-lg font-medium text-sm bg-[#111111] text-white dark:bg-white dark:text-[#09090B] hover:bg-[#0055FF] dark:hover:bg-[#2563EB] dark:hover:text-white transition-all duration-200 cursor-pointer"
       >
         <Download size={15} className="transition-transform group-hover:translate-y-0.5" />
         <span>Download CV</span>
@@ -23,7 +23,7 @@ const CV = () => {
         <span>Preview Resume</span>
         <ArrowUpRight
           size={15}
-          className="text-zinc-500 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+          className="text-zinc-500 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
         />
       </a>
     </div>

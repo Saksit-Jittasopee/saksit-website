@@ -557,7 +557,7 @@ export default function Home() {
               <h1 className="font-display text-5xl sm:text-6xl lg:text-[72px] font-bold tracking-[-0.035em] leading-[0.98] text-[#111111] dark:text-white mb-6">
                 SAKSIT
                 <br />
-                JITTASOPEE<span className="text-[#FF4D1C]">.</span>
+                JITTASOPEE<span className="text-[#0055FF] dark:text-[#4F8BFF]">.</span>
               </h1>
 
               <p className="font-display text-lg sm:text-xl font-medium text-zinc-700 dark:text-zinc-300 mb-4 max-w-2xl">
@@ -576,7 +576,7 @@ export default function Home() {
                   href="https://github.com/Saksit-Jittasopee"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#FF4D1C] dark:hover:text-[#FF5522] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#0055FF] dark:hover:text-[#60A5FA] transition-colors"
                 >
                   <FaGithub size={14} />
                   <span>GITHUB</span>
@@ -586,7 +586,7 @@ export default function Home() {
                   href="https://www.linkedin.com/in/saksit-jittasopee-743981382/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#FF4D1C] dark:hover:text-[#FF5522] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#0055FF] dark:hover:text-[#60A5FA] transition-colors"
                 >
                   <FaLinkedin size={14} />
                   <span>LINKEDIN</span>
@@ -594,7 +594,7 @@ export default function Home() {
                 </a>
                 <a
                   href="mailto:saksit.jit@student.mahidol.ac.th"
-                  className="inline-flex items-center gap-1.5 hover:text-[#FF4D1C] dark:hover:text-[#FF5522] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#0055FF] dark:hover:text-[#60A5FA] transition-colors"
                 >
                   <Mail size={14} />
                   <span>EMAIL</span>
@@ -613,7 +613,7 @@ export default function Home() {
               <div className="w-full max-w-[360px] rounded-xl border border-zinc-300/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-3 shadow-xl shadow-black/5 dark:shadow-black/40">
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 px-1 pb-2.5">
                   <span>PORTRAIT // 2026</span>
-                  <span className="text-[#FF4D1C]">MUICT.TH</span>
+                  <span className="text-[#0055FF] dark:text-[#4F8BFF]">MUICT.TH</span>
                 </div>
 
                 <div className="relative aspect-[4/4.3] w-full rounded-lg overflow-hidden bg-zinc-200 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 group">
@@ -646,7 +646,7 @@ export default function Home() {
                     </span>
                   </div>
                   <div className="px-1">
-                    <span className="block font-display font-bold text-base text-[#FF4D1C]">
+                    <span className="block font-display font-bold text-base text-[#0055FF] dark:text-[#4F8BFF]">
                       3.63
                     </span>
                     <span className="font-mono text-[10px] uppercase text-zinc-500">
@@ -670,7 +670,7 @@ export default function Home() {
       >
         <div className="flex items-end justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-4 mb-8">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-1.5">
               01 // Profile
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-white">
@@ -697,7 +697,7 @@ export default function Home() {
                 program at the Faculty of ICT, Mahidol University.
               </p>
               <p className="text-[14.5px] sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                My toolkit spans Python, TypeScript, Java, C/C++, C#, R, SQL, and Go — alongside deep learning &amp; analytics libraries like PyTorch, TensorFlow, Scikit-Learn, Pandas, NumPy, and OpenCV. Beyond code, I work extensively with Power BI, Tableau, Google Looker Studio, Databricks, and AWS to ship end-to-end data products.
+                My toolkit spans Python, TypeScript, Java, C/C++, C#, R, SQL, and Go — alongside deep learning &amp; analytics libraries like PyTorch, TensorFlow, Scikit-Learn, Pandas, NumPy, and OpenCV. Beyond code, I work extensively with Power BI, Tableau, Google Data Studio, Databricks, and AWS to ship end-to-end data products.
               </p>
             </div>
 
@@ -720,7 +720,7 @@ export default function Home() {
             {/* Internship Highlight */}
             <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-6 flex-1 flex flex-col justify-between">
               <div className="flex items-center justify-between mb-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FF4D1C]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#0055FF] dark:text-[#4F8BFF]">
                   <Briefcase size={13} />
                   <span>EXPERIENCE</span>
                 </span>
@@ -753,7 +753,7 @@ export default function Home() {
                   </span>
                   <ArrowUpRight
                     size={14}
-                    className="text-zinc-400 group-hover:text-[#FF4D1C] transition-colors"
+                    className="text-zinc-400 group-hover:text-[#0055FF] dark:text-[#4F8BFF] transition-colors"
                   />
                 </div>
                 <span className="font-display text-3xl font-bold text-[#111111] dark:text-white">
@@ -774,7 +774,7 @@ export default function Home() {
                   </span>
                   <ArrowUpRight
                     size={14}
-                    className="text-zinc-400 group-hover:text-[#FF4D1C] transition-colors"
+                    className="text-zinc-400 group-hover:text-[#0055FF] dark:text-[#4F8BFF] transition-colors"
                   />
                 </div>
                 <span className="font-display text-3xl font-bold text-[#111111] dark:text-white">
@@ -799,7 +799,7 @@ export default function Home() {
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-4 mb-8 gap-2">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-1.5">
               02 // Tech Stack
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-white">
@@ -897,7 +897,7 @@ export default function Home() {
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-4 mb-8 gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-1.5">
               03 // Selected Work
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-white">
@@ -906,12 +906,12 @@ export default function Home() {
           </div>
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] text-[#111111] dark:text-zinc-200 transition-colors w-fit"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#111114] hover:border-[#0055FF] dark:hover:border-[#3B82F6] text-[#111111] dark:text-zinc-200 transition-colors w-fit"
           >
             <span>All Projects ({projects.length})</span>
             <ArrowUpRight
               size={14}
-              className="text-zinc-500 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+              className="text-zinc-500 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
             />
           </Link>
         </div>
@@ -936,7 +936,7 @@ export default function Home() {
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-4 mb-8 gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-1.5">
               04 // Credentials
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-white">
@@ -945,12 +945,12 @@ export default function Home() {
           </div>
           <Link
             href="/certificate"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] text-[#111111] dark:text-zinc-200 transition-colors w-fit"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#111114] hover:border-[#0055FF] dark:hover:border-[#3B82F6] text-[#111111] dark:text-zinc-200 transition-colors w-fit"
           >
             <span>All Certificates ({certificates.length})</span>
             <ArrowUpRight
               size={14}
-              className="text-zinc-500 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+              className="text-zinc-500 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
             />
           </Link>
         </div>
@@ -974,7 +974,7 @@ export default function Home() {
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-4 mb-8 gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-1.5">
               05 // Field Log
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-white">
@@ -983,12 +983,12 @@ export default function Home() {
           </div>
           <Link
             href="/activity"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] text-[#111111] dark:text-zinc-200 transition-colors w-fit"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#111114] hover:border-[#0055FF] dark:hover:border-[#3B82F6] text-[#111111] dark:text-zinc-200 transition-colors w-fit"
           >
             <span>All Activities ({activities.length})</span>
             <ArrowUpRight
               size={14}
-              className="text-zinc-500 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+              className="text-zinc-500 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
             />
           </Link>
         </div>
@@ -1010,7 +1010,7 @@ export default function Home() {
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-4 mb-8 gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-1.5">
               06 // Academic
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-white">
@@ -1019,7 +1019,7 @@ export default function Home() {
           </div>
           <Link
             href="/education"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#FF4D1C] transition-colors"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#0055FF] dark:text-[#4F8BFF] transition-colors"
           >
             <span>Full Timeline</span>
             <ArrowUpRight size={14} />
@@ -1033,7 +1033,7 @@ export default function Home() {
                 <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
                   2024 — PRESENT
                 </span>
-                <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-[#FF4D1C]/10 text-[#E03E00] dark:text-[#FF6B3D] border border-[#FF4D1C]/20">
+                <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-[#0055FF]/10 dark:bg-[#3B82F6]/15 text-[#0044CC] dark:text-[#60A5FA] border border-[#0055FF]/20 dark:border-[#3B82F6]/30">
                   GPA 3.63
                 </span>
               </div>
@@ -1045,7 +1045,7 @@ export default function Home() {
               </p>
             </div>
             <p className="font-mono text-xs text-zinc-500 flex items-center gap-1.5 pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80">
-              <MapPin size={13} className="text-[#FF4D1C]" />
+              <MapPin size={13} className="text-[#0055FF] dark:text-[#4F8BFF]" />
               <span>Salaya Campus, Nakhon Pathom, Thailand</span>
             </p>
           </div>
@@ -1079,7 +1079,7 @@ export default function Home() {
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-4 mb-8 gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0055FF] dark:text-[#4F8BFF] block mb-1.5">
               07 // Connect
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-white">
@@ -1088,7 +1088,7 @@ export default function Home() {
           </div>
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#FF4D1C] transition-colors"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#0055FF] dark:text-[#4F8BFF] transition-colors"
           >
             <span>All Channels</span>
             <ArrowUpRight size={14} />
@@ -1100,7 +1100,7 @@ export default function Home() {
           <div className="lg:col-span-5 flex flex-col gap-4">
             <a
               href="mailto:saksit.jit@student.mahidol.ac.th"
-              className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] p-5 transition-colors flex items-center justify-between gap-4"
+              className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#0055FF] dark:hover:border-[#3B82F6] p-5 transition-colors flex items-center justify-between gap-4"
             >
               <div className="min-w-0">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">
@@ -1112,7 +1112,7 @@ export default function Home() {
               </div>
               <ArrowUpRight
                 size={18}
-                className="shrink-0 text-zinc-400 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="shrink-0 text-zinc-400 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
               />
             </a>
 
@@ -1120,7 +1120,7 @@ export default function Home() {
               href="https://github.com/Saksit-Jittasopee"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] p-5 transition-colors flex items-center justify-between gap-4"
+              className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#0055FF] dark:hover:border-[#3B82F6] p-5 transition-colors flex items-center justify-between gap-4"
             >
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">
@@ -1132,7 +1132,7 @@ export default function Home() {
               </div>
               <ArrowUpRight
                 size={18}
-                className="shrink-0 text-zinc-400 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="shrink-0 text-zinc-400 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
               />
             </a>
 
@@ -1140,7 +1140,7 @@ export default function Home() {
               href="https://www.linkedin.com/in/saksit-jittasopee-743981382/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] p-5 transition-colors flex items-center justify-between gap-4"
+              className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#0055FF] dark:hover:border-[#3B82F6] p-5 transition-colors flex items-center justify-between gap-4"
             >
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">
@@ -1152,7 +1152,7 @@ export default function Home() {
               </div>
               <ArrowUpRight
                 size={18}
-                className="shrink-0 text-zinc-400 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="shrink-0 text-zinc-400 group-hover:text-[#0055FF] dark:text-[#4F8BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
               />
             </a>
 
@@ -1169,7 +1169,7 @@ export default function Home() {
           <div className="lg:col-span-7 rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-4 sm:p-5 flex flex-col">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-zinc-200/80 dark:border-zinc-800/80">
               <div className="flex items-center gap-2">
-                <MapPin size={15} className="text-[#FF4D1C]" />
+                <MapPin size={15} className="text-[#0055FF] dark:text-[#4F8BFF]" />
                 <h3 className="font-display font-bold text-sm sm:text-base text-[#111111] dark:text-white">
                   Faculty of ICT, Mahidol University
                 </h3>

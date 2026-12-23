@@ -34,7 +34,7 @@ export default function Footer() {
                 SJ
               </span>
               <span className="font-display text-xl font-bold tracking-tight text-[#111111] dark:text-white">
-                Saksit Jittasopee<span className="text-[#FF4D1C]">.</span>
+                Saksit Jittasopee<span className="text-[#0055FF] dark:text-[#4F8BFF]">.</span>
               </span>
             </div>
             <p className="text-sm leading-relaxed max-w-sm text-zinc-600 dark:text-zinc-400">
@@ -56,7 +56,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#FF4D1C] dark:hover:text-[#FF5522] transition-colors font-medium"
+                    className="group inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#0055FF] dark:hover:text-[#60A5FA] transition-colors font-medium"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
@@ -84,7 +84,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="w-10 h-10 rounded-lg border border-zinc-300/90 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:border-[#FF4D1C] dark:hover:border-[#FF5522] hover:text-[#FF4D1C] dark:hover:text-[#FF5522] hover:-translate-y-0.5 flex items-center justify-center transition-all duration-150"
+                    className="w-10 h-10 rounded-lg border border-zinc-300/90 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:border-[#0055FF] dark:hover:border-[#3B82F6] hover:text-[#0055FF] dark:hover:text-[#60A5FA] hover:-translate-y-0.5 flex items-center justify-center transition-all duration-150"
                   >
                     <Icon size={17} />
                   </a>

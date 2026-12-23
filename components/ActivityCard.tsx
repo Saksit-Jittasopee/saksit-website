@@ -62,7 +62,7 @@ const ActivityCard = ({
 
         {/* Content */}
         <div className="p-5 flex flex-col flex-grow">
-          <h3 className="font-display text-lg sm:text-[19px] font-bold tracking-tight text-[#111111] dark:text-white group-hover/card:text-[#FF4D1C] dark:group-hover/card:text-[#FF5522] transition-colors mb-2.5 leading-snug">
+          <h3 className="font-display text-lg sm:text-[19px] font-bold tracking-tight text-[#111111] dark:text-white group-hover/card:text-[#0055FF] dark:group-hover/card:text-[#60A5FA] transition-colors mb-2.5 leading-snug">
             {title}
           </h3>
 
@@ -75,7 +75,7 @@ const ActivityCard = ({
           <div className="flex items-center justify-between pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800/80 mt-auto">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="group/btn inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-[#FF4D1C] dark:hover:text-[#FF5522] transition-colors cursor-pointer"
+              className="group/btn inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-[#0055FF] dark:hover:text-[#60A5FA] transition-colors cursor-pointer"
             >
               <span>Inspect full photo</span>
               <ArrowUpRight

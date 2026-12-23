@@ -111,10 +111,10 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
 }
 
 .card-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #ff4d1c;
+  background-color: #0055FF;
 }
 
 .dark .card-scroll::-webkit-scrollbar-thumb:hover,
 html.dark .card-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #ff5522;
+  background-color: #3B82F6;
 }
