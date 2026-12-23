@@ -1,165 +1,183 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactMapLoader from "@/components/ContactMapLoader";
-import { FaFacebook, FaInstagram, FaGithub, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
-import { FaPhone, FaXTwitter } from "react-icons/fa6";
-import { IoMdMail } from "react-icons/io";
-import { FiExternalLink } from "react-icons/fi";
+import { FaFacebook, FaInstagram, FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 
 export const metadata = {
-  title: 'Contact - Saksit Jittasopee',
-  description: 'Get in touch with Saksit Jittasopee via social media, email, or explore university location details.',
+  title: "Contact — Saksit Jittasopee",
+  description:
+    "Get in touch with Saksit Jittasopee via email, social platforms, or campus location.",
 };
 
 export default function Contact() {
-  const contactLinks = [
+  const emails = [
+    {
+      label: "UNIVERSITY OUTLOOK",
+      address: "saksit.jit@student.mahidol.ac.th",
+    },
+    {
+      label: "UNIVERSITY GMAIL",
+      address: "saksit.jit@student.mahidol.edu",
+    },
+    {
+      label: "PERSONAL GMAIL",
+      address: "saksitjittasopee@gmail.com",
+    },
+  ];
+
+  const socialLinks = [
     {
       title: "GitHub",
       handle: "@Saksit-Jittasopee",
       icon: FaGithub,
-      iconColor: "text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400",
       href: "https://github.com/Saksit-Jittasopee",
-      actionText: "Visit GitHub",
     },
     {
       title: "LinkedIn",
       handle: "Saksit Jittasopee",
       icon: FaLinkedin,
-      iconColor: "text-blue-600 dark:text-blue-400 group-hover:scale-110",
       href: "https://www.linkedin.com/in/saksit-jittasopee-743981382/",
-      actionText: "Connect on LinkedIn",
     },
     {
       title: "Facebook",
       handle: "Saksit Jittasopee",
       icon: FaFacebook,
-      iconColor: "text-blue-600 dark:text-blue-500 group-hover:scale-110",
       href: "https://www.facebook.com/saksit.jittasopee.1",
-      actionText: "Follow on Facebook",
     },
     {
       title: "Instagram",
       handle: "@saksitjittasopee",
       icon: FaInstagram,
-      iconColor: "text-pink-600 dark:text-pink-400 group-hover:scale-110",
       href: "https://www.instagram.com/saksitjittasopee",
-      actionText: "Follow on Instagram",
     },
     {
       title: "X (Twitter)",
       handle: "@theshockedxd",
       icon: FaXTwitter,
-      iconColor: "text-slate-800 dark:text-slate-200 group-hover:scale-110",
       href: "https://x.com/theshockedxd",
-      actionText: "Follow on X",
     },
   ];
 
   return (
-    <div className='min-h-screen flex flex-col bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100'>
+    <div className="min-h-screen flex flex-col bg-[#F4F3EF] dark:bg-[#09090B] text-[#111111] dark:text-[#F4F4F5]">
       <Navbar />
-      
-      <main className="flex-grow pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
-        {/* Header Section */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 text-sm font-semibold mb-4">
-            <FaPhone size={16} />
-            <span>Get in Touch</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
-            Contact <span className="text-blue-600 dark:text-blue-400">Information</span>
+
+      {/* Editorial Header */}
+      <section className="relative pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-zinc-300/70 dark:border-zinc-800/80 bg-studio-grid">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F3EF] dark:from-[#09090B] to-transparent" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-2">
+            06 // Channels
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] dark:text-white">
+            Contact<span className="text-[#FF4D1C]">.</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Feel free to reach out for collaborations, project inquiries, or connect on social platforms.
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Open for internship discussions, collaborative projects, data science work, or a quick hello.
           </p>
         </div>
+      </section>
 
-        {/* Contact Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          
-          {/* Email Card (Spans or highlighted) */}
-          <div className="bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+      <main className="flex-grow py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full space-y-10">
+        {/* Email + Social Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Email Block */}
+          <div className="lg:col-span-5 rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5">
-                <IoMdMail size={30} />
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-zinc-200/80 dark:border-zinc-800/80">
+                <div className="flex items-center gap-2">
+                  <Mail size={16} className="text-[#FF4D1C]" />
+                  <h2 className="font-display text-lg font-bold text-[#111111] dark:text-white">
+                    Direct Email
+                  </h2>
+                </div>
+                <span className="font-mono text-[10px] text-zinc-500">
+                  3 ADDRESSES
+                </span>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">Email Addresses</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Direct contact via Outlook or Gmail</p>
 
-              <div className="space-y-3 text-sm">
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/40">
-                  <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">University Outlook</span>
-                  <a href="mailto:saksit.jit@student.mahidol.ac.th" className="text-blue-600 dark:text-blue-400 font-medium hover:underline break-all">
-                    saksit.jit@student.mahidol.ac.th
+              <div className="space-y-3">
+                {emails.map((item) => (
+                  <a
+                    key={item.address}
+                    href={`mailto:${item.address}`}
+                    className="group block p-3.5 rounded-lg border border-zinc-200/90 dark:border-zinc-800 bg-[#F7F6F2] dark:bg-[#16161A] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="font-mono text-[10px] tracking-wider text-zinc-500 block mb-0.5">
+                          {item.label}
+                        </span>
+                        <span className="text-sm font-medium text-[#111111] dark:text-zinc-100 group-hover:text-[#FF4D1C] dark:group-hover:text-[#FF5522] transition-colors break-all">
+                          {item.address}
+                        </span>
+                      </div>
+                      <ArrowUpRight
+                        size={15}
+                        className="shrink-0 text-zinc-400 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                      />
+                    </div>
                   </a>
-                </div>
-
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/40">
-                  <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">University Gmail</span>
-                  <a href="mailto:saksit.jit@student.mahidol.edu" className="text-blue-600 dark:text-blue-400 font-medium hover:underline break-all">
-                    saksit.jit@student.mahidol.edu
-                  </a>
-                </div>
-
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/40">
-                  <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Personal Gmail</span>
-                  <a href="mailto:saksitjittasopee@gmail.com" className="text-blue-600 dark:text-blue-400 font-medium hover:underline break-all">
-                    saksitjittasopee@gmail.com
-                  </a>
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Social Profiles */}
-          {contactLinks.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <a
-                key={idx}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className={`w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center mb-5 transition-transform ${item.iconColor}`}>
-                    <Icon size={30} />
+          {/* Social Profiles Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {socialLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.title}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] hover:border-[#FF4D1C] dark:hover:border-[#FF5522] p-5 sm:p-6 flex flex-col justify-between transition-all duration-150"
+                >
+                  <div className="flex items-start justify-between mb-6">
+                    <div className="w-11 h-11 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#F7F6F2] dark:bg-[#17171B] text-[#111111] dark:text-zinc-200 group-hover:bg-[#111111] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-[#09090B] flex items-center justify-center transition-colors">
+                      <Icon size={20} />
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      className="text-zinc-400 group-hover:text-[#FF4D1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">{item.handle}</p>
-                </div>
-
-                <div className="pt-6 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
-                  <span>{item.actionText}</span>
-                  <FiExternalLink size={14} />
-                </div>
-              </a>
-            );
-          })}
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-[#111111] dark:text-white group-hover:text-[#FF4D1C] dark:group-hover:text-[#FF5522] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="font-mono text-xs text-zinc-500 mt-0.5">
+                      {item.handle}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Map Section */}
-        <div className="bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        {/* Map Frame */}
+        <section className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-zinc-200/80 dark:border-zinc-800/80">
             <div>
-              <div className="flex items-center gap-2 text-rose-500 mb-1">
-                <FaMapMarkerAlt size={18} />
-                <span className="text-xs font-bold uppercase tracking-wider">Campus Location</span>
-              </div>
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#FF4D1C] mb-1">
+                <MapPin size={13} />
+                <span>CAMPUS LOCATION</span>
+              </span>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111111] dark:text-white">
                 Faculty of ICT, Mahidol University
               </h2>
             </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Salaya, Phutthamonthon, Nakhon Pathom, Thailand
+            <p className="font-mono text-xs text-zinc-500">
+              SALAYA, NAKHON PATHOM · 13.7945° N, 100.3245° E
             </p>
           </div>
-
           <ContactMapLoader />
-        </div>
+        </section>
       </main>
 
       <Footer />

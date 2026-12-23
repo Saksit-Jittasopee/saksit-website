@@ -17,7 +17,7 @@ export default function ContactMap() {
   });
 
   return (
-    <div className="w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden shadow-inner">
+    <div className="w-full h-[360px] sm:h-[420px] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800">
       <MapContainer
         center={[13.794511, 100.324477]}
         zoom={17}

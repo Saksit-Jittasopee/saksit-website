@@ -1,113 +1,187 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { FaCalendarAlt, FaGraduationCap, FaMapMarkerAlt, FaAward } from "react-icons/fa";
+import { MapPin, Briefcase, GraduationCap } from "lucide-react";
 
 export const metadata = {
-  title: 'Education - Saksit Jittasopee',
-  description: 'Academic background and educational journey of Saksit Jittasopee at Mahidol University and Kanchanapisek Wittayalai.',
+  title: "Education — Saksit Jittasopee",
+  description:
+    "Academic background, coursework, and internship experience of Saksit Jittasopee at Mahidol University and Kanchanapisek Wittayalai.",
 };
 
 export default function Education() {
+  const coursework = [
+    "Machine Learning & Deep Learning",
+    "Cloud Computing Systems (AWS)",
+    "Web & Mobile Development",
+    "Applied Statistics & Data Science",
+    "Database Management & SQL",
+    "IoT & Computer Networks",
+  ];
+
   return (
-    <div className='min-h-screen flex flex-col bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100'>
+    <div className="min-h-screen flex flex-col bg-[#F4F3EF] dark:bg-[#09090B] text-[#111111] dark:text-[#F4F4F5]">
       <Navbar />
-      
-      <main className="flex-grow pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
-        {/* Header Section */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 text-sm font-semibold mb-4">
-            <FaGraduationCap size={18} />
-            <span>Academic Background</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
-            My <span className="text-blue-600 dark:text-blue-400">Education</span>
+
+      {/* Editorial Header */}
+      <section className="relative pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-zinc-300/70 dark:border-zinc-800/80 bg-studio-grid">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F3EF] dark:from-[#09090B] to-transparent" />
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D1C] block mb-2">
+            05 // Academic &amp; Experience
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111111] dark:text-white">
+            Education<span className="text-[#FF4D1C]">.</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Educational milestones and academic achievements throughout high school and university.
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Academic foundation in Digital Science &amp; Technology alongside industry internship experience.
           </p>
         </div>
+      </section>
 
-        {/* Timeline */}
-        <div className="relative border-l-2 border-blue-500/40 dark:border-blue-500/30 ml-4 sm:ml-8 pl-6 sm:pl-8 space-y-12">
-          
-          {/* Item 1: Mahidol University */}
-          <div className="relative group">
-            {/* Timeline Dot */}
-            <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-5 h-5 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0b1120] flex items-center justify-center transition-transform group-hover:scale-125">
-              <span className="w-2 h-2 rounded-full bg-white"></span>
+      <main className="flex-grow py-12 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-12">
+        {/* Academic Section */}
+        <section>
+          <div className="flex items-center justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-3 mb-6">
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
+              <GraduationCap size={14} className="text-[#FF4D1C]" />
+              <span>DEGREES &amp; SCHOOLING</span>
+            </span>
+            <span className="font-mono text-xs text-zinc-500">2018 — PRESENT</span>
+          </div>
+
+          <div className="space-y-5">
+            {/* Mahidol University */}
+            <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-6 sm:p-8 hover:border-zinc-500 dark:hover:border-zinc-600 transition-colors">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div className="md:col-span-3 flex flex-col justify-between">
+                  <div>
+                    <span className="font-mono text-xs font-semibold text-[#FF4D1C] block">
+                      2024 — PRESENT
+                    </span>
+                    <span className="font-mono text-[11px] text-zinc-500 block mt-1">
+                      3RD YEAR UNDERGRAD
+                    </span>
+                  </div>
+                  <div className="mt-4 md:mt-0">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block">
+                      CUMULATIVE GPA
+                    </span>
+                    <span className="font-display text-3xl font-bold text-[#111111] dark:text-white">
+                      3.63
+                    </span>
+                    <span className="font-mono text-xs text-zinc-400"> / 4.00</span>
+                  </div>
+                </div>
+
+                <div className="md:col-span-9 md:border-l md:border-zinc-200/80 md:dark:border-zinc-800/80 md:pl-7">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] dark:text-white">
+                    Mahidol University
+                  </h2>
+                  <p className="text-base font-medium text-zinc-700 dark:text-zinc-300 mt-1">
+                    Bachelor of Science in Digital Science &amp; Technology (B.Sc. DST)
+                  </p>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                    Faculty of Information and Communication Technology (MUICT)
+                  </p>
+
+                  <p className="font-mono text-xs text-zinc-500 flex items-center gap-1.5 mt-4">
+                    <MapPin size={13} className="text-[#FF4D1C]" />
+                    <span>Salaya Campus, Nakhon Pathom, Thailand</span>
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-2.5">
+                      // KEY COURSEWORK
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {coursework.map((item) => (
+                        <span
+                          key={item}
+                          className="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-[#F7F6F2] dark:bg-[#17171B] text-zinc-700 dark:text-zinc-300"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="p-6 sm:p-7 bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40 w-fit">
-                  <FaCalendarAlt size={12} />
-                  2024 - Present
-                </span>
+            {/* High School */}
+            <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-6 sm:p-8 hover:border-zinc-500 dark:hover:border-zinc-600 transition-colors">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div className="md:col-span-3 flex flex-col justify-between">
+                  <div>
+                    <span className="font-mono text-xs font-semibold text-zinc-600 dark:text-zinc-400 block">
+                      2018 — 2024
+                    </span>
+                    <span className="font-mono text-[11px] text-zinc-500 block mt-1">
+                      HIGH SCHOOL
+                    </span>
+                  </div>
+                  <div className="mt-4 md:mt-0">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block">
+                      FINAL GPA
+                    </span>
+                    <span className="font-display text-3xl font-bold text-[#111111] dark:text-white">
+                      3.94
+                    </span>
+                    <span className="font-mono text-xs text-zinc-400"> / 4.00</span>
+                  </div>
+                </div>
 
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50 w-fit">
-                  <FaAward size={13} />
-                  GPA: 3.63
+                <div className="md:col-span-9 md:border-l md:border-zinc-200/80 md:dark:border-zinc-800/80 md:pl-7">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] dark:text-white">
+                    Kanchanapisek Wittayalai Nakhon Pathom
+                  </h2>
+                  <p className="text-base font-medium text-zinc-700 dark:text-zinc-300 mt-1">
+                    Mathematics – English Program
+                  </p>
+                  <p className="font-mono text-xs text-zinc-500 flex items-center gap-1.5 mt-4">
+                    <MapPin size={13} className="text-zinc-400" />
+                    <span>Salaya, Nakhon Pathom, Thailand</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Internship / Industry Experience */}
+        <section>
+          <div className="flex items-center justify-between border-b border-zinc-300/80 dark:border-zinc-800 pb-3 mb-6">
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
+              <Briefcase size={14} className="text-[#FF4D1C]" />
+              <span>INDUSTRY EXPERIENCE</span>
+            </span>
+            <span className="font-mono text-xs text-zinc-500">INTERNSHIP</span>
+          </div>
+
+          <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800/90 bg-white dark:bg-[#111114] p-6 sm:p-8 hover:border-zinc-500 dark:hover:border-zinc-600 transition-colors">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <div className="md:col-span-3">
+                <span className="font-mono text-xs font-semibold text-[#FF4D1C] block">
+                  JUN — JUL 2026
+                </span>
+                <span className="font-mono text-[11px] text-zinc-500 block mt-1">
+                  SUMMER INTERNSHIP
                 </span>
               </div>
-
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1.5">
-                Mahidol University
-              </h3>
-              
-              <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-3">
-                Bachelor of Science in Digital Science & Technology (B.Sc DST)
-              </h4>
-
-              <div className="space-y-1.5 text-slate-600 dark:text-slate-300 text-sm">
-                <p className="font-medium text-slate-700 dark:text-slate-200">
-                  Faculty of Information and Communication Technology (MUICT)
+              <div className="md:col-span-9 md:border-l md:border-zinc-200/80 md:dark:border-zinc-800/80 md:pl-7">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-[#111111] dark:text-white">
+                  Data Analyst Intern
+                </h2>
+                <p className="text-base font-medium text-zinc-700 dark:text-zinc-300 mt-0.5">
+                  Beryl8 Plus Public Company Limited
                 </p>
-                <p className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
-                  <FaMapMarkerAlt className="text-rose-500" />
-                  Salaya Campus, Nakhon Pathom, Thailand
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-3">
+                  Worked on enterprise data analysis, data preparation, reporting dashboards, and translating datasets into clear insights for business stakeholders.
                 </p>
               </div>
             </div>
           </div>
-
-          {/* Item 2: High School */}
-          <div className="relative group">
-            {/* Timeline Dot */}
-            <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-5 h-5 rounded-full bg-purple-600 ring-4 ring-white dark:ring-[#0b1120] flex items-center justify-center transition-transform group-hover:scale-125">
-              <span className="w-2 h-2 rounded-full bg-white"></span>
-            </div>
-
-            <div className="p-6 sm:p-7 bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/40 w-fit">
-                  <FaCalendarAlt size={12} />
-                  2018 - 2024
-                </span>
-
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50 w-fit">
-                  <FaAward size={13} />
-                  GPA: 3.94
-                </span>
-              </div>
-
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1.5">
-                Kanchanapisek Wittayalai Nakhon Pathom
-              </h3>
-              
-              <h4 className="text-lg font-semibold text-purple-600 dark:text-purple-400 mb-3">
-                High School (Mathematics - English Program)
-              </h4>
-
-              <div className="space-y-1.5 text-slate-600 dark:text-slate-300 text-sm">
-                <p className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
-                  <FaMapMarkerAlt className="text-rose-500" />
-                  Salaya, Nakhon Pathom, Thailand
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
+        </section>
       </main>
 
       <Footer />
